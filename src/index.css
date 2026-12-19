@@ -546,3 +546,19 @@
 .about-copy p,.work-heading p,.capability-intro>p { max-width:560px; }
 .about-copy p { margin-bottom:12px!important; }
 .principles p,.capability-grid p,.project-info p { line-height:1.55!important; }
+
+
+/* MAT3AMI: dedicated original food cover on desktop and mobile */
+.mat3ami-shot {
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+  z-index:2!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:brightness(.9) saturate(1.08)!important;
+}
