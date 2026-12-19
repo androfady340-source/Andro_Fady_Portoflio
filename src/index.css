@@ -54,3 +54,20 @@
 .contact-modal .contact-form{max-width:none}
 .contact-modal .contact-form label{font-size:9px}
 @media(max-width:650px){.hero-visual{background:#000;height:360px}.saturn-system{inset:0 -5%}.saturn-image{width:125%}.saturn-moon-orbit{width:120%}.contact-launch{min-height:280px;margin-top:22px}.contact-modal{padding:30px 22px}.contact-modal h2{font-size:49px}}
+
+
+/* Correct the two visual issues from the supplied screenshots */
+.hero-visual{background:transparent!important;overflow:visible}
+.saturn-system{background:transparent!important}
+.saturn-image{mix-blend-mode:screen!important;filter:drop-shadow(0 0 28px rgba(174,202,229,.12))!important}
+.space-backdrop{z-index:0!important;position:absolute!important;inset:0 0 auto!important;height:100vh!important}
+.hero{isolation:isolate}
+.hero-copy,.hero-index{position:relative;z-index:2}
+.hero-visual{position:relative;z-index:1}
+.space-image{opacity:.32!important}
+.star-dust{opacity:.55!important}
+.project-image-wrap{height:340px}
+.project-image{object-fit:cover!important;object-position:top center!important;background:#080d14}
+.project-image-fallback{background-position:center!important}
+@media(max-width:900px){.project-image-wrap{height:280px}}
+@media(max-width:650px){.project-image-wrap{height:250px}}
