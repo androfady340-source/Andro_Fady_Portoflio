@@ -19,7 +19,7 @@ const projectCovers:Record<string,string>={
 'ZYRON':'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85',
 'MONEY TRACKER':'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=85',
 'VANTERA ERP':'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85',
-'MAT3AMI':'https://images.squarespace-cdn.com/content/v1/6074c8b9fbc2a82002fa7ad2/1618962390465-R4E9EJE243DRHOBXG4XJ/Pound%2BOriginal.jpg',
+'MAT3AMI':'https://s.wordpress.com/mshots/v1/https%3A%2F%2Fmat3ami-one.vercel.app%2F?w=1400',
 'TASKLY':'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1400&q=85'
 };
 const spaceImages={
