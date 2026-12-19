@@ -71,3 +71,27 @@
 .project-image-fallback{background-position:center!important}
 @media(max-width:900px){.project-image-wrap{height:280px}}
 @media(max-width:650px){.project-image-wrap{height:250px}}
+
+
+/* Hard fix: remove Saturn's rectangular black source background and show real project homepages */
+.hero-visual,.saturn-system{background:transparent!important}
+.saturn-image{
+  mix-blend-mode:screen!important;
+  -webkit-mask-image:radial-gradient(ellipse 50% 43% at 50% 51%,#000 57%,rgba(0,0,0,.96) 66%,transparent 82%)!important;
+  mask-image:radial-gradient(ellipse 50% 43% at 50% 51%,#000 57%,rgba(0,0,0,.96) 66%,transparent 82%)!important;
+}
+.project-image-wrap{isolation:isolate;background:#080d14!important}
+.project-live-frame{
+  position:absolute;inset:0 auto auto 0;width:200%;height:200%;
+  border:0;transform:scale(.5);transform-origin:top left;
+  z-index:2;background:#080d14;pointer-events:none;
+}
+.project-image-fallback{z-index:1!important;opacity:1!important}
+.project-image-overlay{z-index:3}
+@media(max-width:650px){
+  .saturn-image{
+    -webkit-mask-image:radial-gradient(ellipse 50% 43% at 50% 51%,#000 57%,rgba(0,0,0,.96) 66%,transparent 82%)!important;
+    mask-image:radial-gradient(ellipse 50% 43% at 50% 51%,#000 57%,rgba(0,0,0,.96) 66%,transparent 82%)!important;
+  }
+  .project-live-frame{width:200%;height:200%}
+}
