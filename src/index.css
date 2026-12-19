@@ -138,3 +138,64 @@
   mask-image:radial-gradient(ellipse 72% 57% at 50% 50%,#000 56%,rgba(0,0,0,.96) 69%,transparent 96%)!important;
 }
 .money-tracker-shot{object-fit:cover;object-position:top center}
+
+
+/* New minimal planet — isolated replacement of the old Saturn artwork */
+.hero-visual{background:transparent!important}
+.planet-scene{
+  position:absolute;inset:0;display:grid;place-items:center;
+  overflow:visible;isolation:isolate;background:transparent;
+}
+.planet-halo{
+  position:absolute;width:64%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,142,205,.22),rgba(40,92,150,.09) 48%,transparent 72%);
+  filter:blur(22px);pointer-events:none;
+}
+.planet-sphere{
+  position:relative;width:clamp(230px,31vw,420px);aspect-ratio:1;border-radius:50%;
+  z-index:2;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 28% 24%,rgba(255,255,255,.85) 0%,rgba(193,221,245,.48) 7%,transparent 23%),
+    radial-gradient(ellipse at 68% 72%,rgba(5,20,42,.85) 0%,transparent 42%),
+    repeating-linear-gradient(166deg,transparent 0 18px,rgba(202,224,244,.12) 20px 24px,transparent 29px 43px),
+    radial-gradient(circle at 35% 32%,#9dc5e8 0%,#5686b3 34%,#24486f 67%,#0b1c32 100%);
+  box-shadow:inset -34px -12px 58px rgba(0,0,0,.65),inset 15px 8px 30px rgba(226,241,255,.25),0 0 70px rgba(71,145,211,.2);
+}
+.planet-sphere:before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(105deg,transparent 35%,rgba(3,12,25,.55) 78%,rgba(0,0,0,.85));
+}
+.planet-sphere:after{
+  content:"";position:absolute;inset:8% 12%;border-radius:50%;
+  background:radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.14),transparent 48%);
+  filter:blur(7px);
+}
+.planet-sphere span{
+  position:absolute;width:18%;height:10%;left:18%;top:46%;border-radius:50%;
+  background:rgba(210,231,248,.12);filter:blur(10px);transform:rotate(-24deg);
+}
+.planet-orbit{
+  position:absolute;width:118%;height:34%;border:1px solid rgba(176,211,241,.42);
+  border-radius:50%;transform:rotate(-18deg);z-index:3;
+  box-shadow:0 0 18px rgba(109,170,220,.12);pointer-events:none;
+}
+.planet-orbit:after{
+  content:"";position:absolute;inset:7% 2%;border:1px solid rgba(170,206,237,.14);
+  border-radius:50%;
+}
+.planet-moon-orbit{
+  position:absolute;width:142%;height:142%;border-radius:50%;
+  animation:planetMoon 34s linear infinite;z-index:4;pointer-events:none;
+}
+.planet-moon-orbit i{
+  position:absolute;left:12%;top:17%;width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle at 30% 28%,#fff,#b6c9d9 42%,#52677d 100%);
+  box-shadow:0 0 16px rgba(204,226,246,.42);
+}
+@keyframes planetMoon{to{transform:rotate(360deg)}}
+@media(max-width:900px){.planet-sphere{width:clamp(220px,38vw,340px)}}
+@media(max-width:650px){
+  .planet-sphere{width:min(72vw,300px)}
+  .planet-orbit{width:120%;height:34%}
+  .planet-moon-orbit{width:138%;height:138%}
+}
