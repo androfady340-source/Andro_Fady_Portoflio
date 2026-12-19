@@ -562,3 +562,41 @@
   visibility:visible!important;
   filter:brightness(.9) saturate(1.08)!important;
 }
+
+
+/* Responsive stabilization: mobile sections and contact dialog */
+*,*::before,*::after{box-sizing:border-box}
+@media(max-width:900px){
+ html,body,#root{max-width:100%;overflow-x:hidden}
+ .hero-copy,.about-grid>*,.work-heading>*,.capability-intro>*,.project-card,.project-info,.contact-modal{min-width:0}
+ .project-info>div{min-width:0}
+ .project-info p{overflow-wrap:anywhere}
+}
+@media(max-width:650px){
+ .section-shell{width:calc(100% - 24px)!important;margin-left:12px!important;margin-right:12px!important}
+ .hero{width:calc(100% - 24px)!important}
+ .about-grid,.work-heading,.capability-intro{grid-template-columns:minmax(0,1fr)!important}
+ .project-grid{grid-template-columns:minmax(0,1fr)!important}
+ .project-info{align-items:flex-start!important}
+ .project-info>div{flex:1;min-width:0}
+ .capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .contact-launch{min-height:150px!important;margin-top:0!important}
+ .contact-modal-backdrop{position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow-y:auto!important;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))!important;background:rgba(0,0,0,.88)!important;-webkit-overflow-scrolling:touch}
+ .contact-modal{position:relative!important;flex:0 0 auto!important;width:100%!important;max-width:480px!important;max-height:calc(100dvh - 20px)!important;max-height:calc(100svh - 20px)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;padding:24px 17px 18px!important;margin:auto!important;border-radius:14px!important}
+ .contact-modal-close{top:12px!important;right:12px!important;width:34px!important;height:34px!important}
+ .contact-modal>.eyebrow{display:block;max-width:calc(100% - 42px);font-size:8px!important}
+ .contact-modal h2{font-size:clamp(37px,10vw,46px)!important;line-height:1!important;margin:16px 0 12px!important}
+ .contact-modal>p{max-width:none!important;font-size:12px!important;line-height:1.55!important;margin:0 0 16px!important}
+ .contact-modal .contact-form{display:grid!important;width:100%!important;max-width:none!important;gap:11px!important;margin-top:14px!important}
+ .contact-modal .contact-form label{display:grid!important;gap:6px!important;font-size:8px!important}
+ .contact-modal .contact-form input,.contact-modal .contact-form textarea{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;padding:11px 12px!important;font-size:16px!important;line-height:1.4!important;border-radius:7px!important}
+ .contact-modal .contact-form textarea{min-height:94px!important;max-height:150px!important;resize:vertical!important}
+ .contact-modal .mail-button{width:100%!important;min-height:48px!important;margin-top:3px!important;font-size:9px!important}
+}
+@media(min-width:651px) and (max-width:900px){
+ .contact-modal-backdrop{padding:18px!important}
+ .contact-modal{width:min(540px,100%)!important;max-height:88dvh!important;overflow-y:auto!important;padding:34px!important}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)!important}
+ .hero-visual{min-width:0!important}
+ .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
