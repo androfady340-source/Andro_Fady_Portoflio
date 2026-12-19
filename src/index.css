@@ -199,3 +199,149 @@
   .planet-orbit{width:120%;height:34%}
   .planet-moon-orbit{width:138%;height:138%}
 }
+
+
+/* Dedicated mobile experience — desktop layout remains untouched */
+@media (max-width: 650px) {
+  html { scroll-padding-top: 82px; }
+  body { min-width: 320px; overflow-x: clip; }
+  .section-shell { width: calc(100% - 32px); }
+
+  /* Compact floating navigation with a clean full-width dropdown */
+  .topbar {
+    top: 8px; width: calc(100% - 20px); height: 58px;
+    padding: 0 13px; border-radius: 13px;
+    background: rgba(5, 10, 17, .92);
+  }
+  .wordmark { font-size: 23px; }
+  .nav-cta { margin-left: auto; margin-right: 8px; padding: 10px 11px; font-size: 9px; gap: 6px; }
+  .menu-toggle { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; }
+  .menu-toggle svg { width: 19px; height: 19px; }
+  .nav-links {
+    top: 66px; left: 0; right: 0; padding: 8px;
+    border-radius: 13px; background: rgba(5, 10, 17, .97);
+    box-shadow: 0 18px 45px rgba(0,0,0,.42);
+  }
+  .nav-link { min-height: 46px; padding: 13px 12px; font-size: 13px; }
+  .nav-link.active { color: var(--blue); }
+
+  /* Rebalanced hero: copy first, planet as a separate visual moment */
+  .hero {
+    min-height: auto; padding-top: 118px; padding-bottom: 66px;
+    display: flex; flex-direction: column; gap: 0; align-items: stretch;
+  }
+  .hero-copy { width: 100%; padding: 0; }
+  .eyebrow { font-size: 9px; letter-spacing: .1em; }
+  .hero h1 {
+    font-size: clamp(45px, 12.2vw, 61px);
+    line-height: .99; letter-spacing: -.075em;
+    margin: 25px 0 18px;
+  }
+  .hero-description { max-width: 470px; font-size: 13px; line-height: 1.85; }
+  .hero-actions { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+  .hero-actions .primary-button { min-height: 48px; padding: 0 15px; font-size: 9px; }
+  .text-button { min-height: 44px; font-size: 9px; }
+  .hero-footnote { margin-top: 30px; font-size: 7px; letter-spacing: .1em; }
+  .hero-visual {
+    width: 100%; height: min(88vw, 350px); min-height: 270px;
+    margin: 12px 0 0; overflow: visible; background: transparent!important;
+  }
+  .planet-scene { inset: 0; width: 100%; }
+  .planet-halo { width: 76%; filter: blur(18px); }
+  .planet-sphere { width: min(66vw, 270px); }
+  .planet-orbit { width: 116%; height: 34%; }
+  .planet-moon-orbit { width: 132%; height: 132%; }
+  .planet-moon-orbit i { width: 10px; height: 10px; }
+  .hero-index { right: 2px; bottom: 0; font-size: 8px; }
+
+  /* More breathing room and clearer section hierarchy */
+  .about, .work, .capabilities, .contact { padding-top: 66px; padding-bottom: 66px; }
+  .section-kicker { display: flex; justify-content: space-between; gap: 12px; font-size: 7px; letter-spacing: .08em; }
+  .about-grid, .work-heading, .capability-intro {
+    display: grid; grid-template-columns: 1fr; gap: 17px; margin-top: 28px;
+  }
+  .about h2, .work h2, .capability-intro h2 {
+    font-size: clamp(37px, 10vw, 50px); line-height: 1.04;
+  }
+  .about-copy p, .work-heading p, .capability-intro > p { font-size: 12px; line-height: 1.85; }
+  .principles { margin-top: 36px; gap: 0; }
+  .principles > div { padding: 18px 0; border-top: 1px solid var(--line); }
+  .principles > div:last-child { border-bottom: 1px solid var(--line); }
+  .principles span { margin-bottom: 10px; }
+
+  /* Project cards become full-width mobile previews, not compressed desktop tiles */
+  .work-heading { margin-bottom: 27px; }
+  .project-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .project-card {
+    display: block; width: 100%; overflow: hidden;
+    border: 1px solid rgba(190,211,232,.2); border-radius: 12px;
+    background: rgba(7, 12, 20, .9);
+  }
+  .project-image-wrap { height: clamp(190px, 58vw, 245px); }
+  .project-live-frame { width: 200%; height: 200%; transform: scale(.5); }
+  .money-tracker-shot { object-position: top center; }
+  .project-number { top: 13px; left: 14px; font-size: 9px; }
+  .project-open { width: 36px; height: 36px; top: 11px; right: 11px; }
+  .project-image-label { bottom: 12px; left: 14px; font-size: 7px; }
+  .project-info { padding: 16px 15px 17px; min-height: 106px; gap: 12px; align-items: flex-start; }
+  .project-info > div > span { font-size: 7px; }
+  .project-info h3 { font-size: 16px; margin: 7px 0 5px; }
+  .project-info p { font-size: 10px; line-height: 1.65; }
+  .project-arrow { width: 17px; margin-top: 20px; }
+  .work-bottom { margin-top: 20px; font-size: 7px; gap: 10px; }
+
+  /* Editorial interlude scaled for portrait screens */
+  .interlude { height: 410px; }
+  .interlude-shade {
+    background: linear-gradient(90deg,rgba(4,7,13,.83),rgba(4,7,13,.28)),
+      linear-gradient(0deg,#04070d,transparent 30%,transparent 75%,#04070d);
+  }
+  .interlude-copy { width: calc(100% - 36px); }
+  .interlude-copy > span { font-size: 7px; letter-spacing: .1em; }
+  .interlude-copy h2 { font-size: clamp(43px, 11vw, 56px); margin: 20px 0 12px; }
+  .interlude-copy p { max-width: 270px; font-size: 11px; line-height: 1.8; }
+
+  /* Capability grid and footer fit narrow screens */
+  .capability-intro { margin-bottom: 30px; }
+  .capability-grid { grid-template-columns: 1fr 1fr; }
+  .capability-grid article { min-width: 0; padding: 18px 12px 20px; }
+  .capability-grid article:nth-child(odd) { padding-left: 0; }
+  .capability-grid article:nth-child(even) { border-right: 0; }
+  .capability-grid article:nth-child(3) { border-right: 1px solid var(--line); }
+  .capability-grid article:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .capability-grid h3 { font-size: 13px; line-height: 1.35; }
+  .capability-grid p { font-size: 10px; line-height: 1.7; }
+  .cap-icon { width: 36px; height: 36px; margin-bottom: 18px; }
+  .tool-line { display: flex; flex-direction: column; gap: 10px; font-size: 7px; }
+  .tool-line div { line-height: 2; font-size: 8px; }
+  .contact-launch { min-height: 220px; margin-top: 14px; }
+  .contact-launch-button { min-height: 52px; }
+  .contact-modal-backdrop { padding: 12px; }
+  .contact-modal { width: 100%; max-height: 92dvh; padding: 28px 19px 22px; border-radius: 12px; }
+  .contact-modal h2 { font-size: 45px; }
+  .contact-modal > p { font-size: 11px; line-height: 1.7; }
+  .contact-modal .contact-form { gap: 12px; }
+  .contact-modal .contact-form input, .contact-modal .contact-form textarea { padding: 13px 12px; font-size: 13px; }
+  .contact-modal .mail-button { width: 100%; min-height: 48px; justify-content: center; }
+
+  .footer { padding-top: 35px; padding-bottom: 18px; }
+  .footer-universe { height: 260px; border-radius: 12px; }
+  .footer-universe > p { font-size: 7px; letter-spacing: .18em; }
+  .back-top { right: 12px; bottom: 12px; font-size: 8px; }
+  .footer-bottom { display: flex; flex-direction: column; gap: 10px; padding-top: 15px; font-size: 7px; line-height: 1.5; }
+}
+
+@media (min-width: 651px) and (max-width: 900px) {
+  .section-shell { width: calc(100% - 48px); }
+  .topbar { width: calc(100% - 36px); }
+  .nav-links { gap: 17px; }
+  .hero { min-height: 760px; grid-template-columns: 1fr .85fr; gap: 8px; }
+  .hero h1 { font-size: clamp(46px, 6.3vw, 62px); }
+  .hero-visual { height: 420px; min-width: 0; }
+  .planet-sphere { width: clamp(210px, 31vw, 290px); }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .project-image-wrap { height: 230px; }
+  .project-info { padding: 18px; }
+  .project-info h3 { font-size: 17px; }
+  .interlude { height: 480px; }
+}
