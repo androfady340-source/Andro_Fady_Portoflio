@@ -480,3 +480,17 @@
   }
   .hero { padding-top:88px!important; }
 }
+
+
+/* Mobile project previews: use the same live homepage captures as desktop */
+@media (max-width:650px) {
+  .project-live-frame {
+    display:block!important;
+    width:200%!important;
+    height:200%!important;
+    transform:scale(.5)!important;
+    transform-origin:top left!important;
+  }
+  .project-image-fallback { display:none!important; }
+  .money-tracker-shot { display:block!important; }
+}
