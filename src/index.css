@@ -95,3 +95,23 @@
   }
   .project-live-frame{width:200%;height:200%}
 }
+
+
+/* Final focused fixes: remove Saturn's black image rectangle; restore only two missing covers */
+.hero{isolation:auto!important}
+.hero-visual{
+  background:transparent!important;
+  isolation:auto!important;
+  z-index:auto!important;
+  transform:none!important;
+}
+.saturn-system{background:transparent!important;isolation:auto!important}
+.saturn-image{
+  mix-blend-mode:screen!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  filter:drop-shadow(0 0 24px rgba(174,202,229,.10))!important;
+}
+.space-backdrop{z-index:0!important}
+.project-live-frame{display:block}
+.project-card:has(.project-number) .project-image-wrap{background:#080d14}
