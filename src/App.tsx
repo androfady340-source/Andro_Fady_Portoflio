@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {AnimatePresence,motion,useReducedMotion} from 'motion/react';
-import {ArrowDown,ArrowUpRight,Code2,Cpu,Github,Layers3,Menu,X,Zap,Globe2} from 'lucide-react';
+import {ArrowDown,ArrowUpRight,Code2,Cpu,Layers3,Menu,X,Zap,Globe2} from 'lucide-react';
 
 const projects=[
 {name:'NOIR AUTO HAUS',type:'AUTOMOTIVE SHOWROOM',url:'https://noir-auto-haus.fadysgb2016.workers.dev',num:'01',desc:'A digital showroom experience for an automotive brand.'},
