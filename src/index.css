@@ -494,3 +494,55 @@
   .project-image-fallback { display:none!important; }
   .money-tracker-shot { display:block!important; }
 }
+
+
+/* Clearer portfolio typography and stronger blue-silver contrast */
+:root {
+  --muted:#b4c3d3;
+  --blue:#9bd2ff;
+  --silver:#edf4fb;
+}
+.hero-description,
+.about-copy p,
+.work-heading p,
+.capability-intro>p,
+.principles p,
+.project-info p,
+.capability-grid p,
+.interlude-copy p {
+  color:#b7c7d8!important;
+}
+.hero h1,.about h2,.work h2,.capability-intro h2,.interlude-copy h2,.contact h2 {
+  color:#f1f6fc;
+}
+.hero h1 em,.about h2 em,.work h2 em,.capability-intro h2 em,.contact h2 em,.interlude-copy h2 em {
+  color:#91cfff!important;
+  text-shadow:0 0 26px rgba(92,174,239,.16);
+}
+.section-kicker span:last-child,
+.project-info>div>span,
+.capability-grid article>span,
+.principles span {
+  color:#91caff!important;
+}
+.project-info h3,.principles strong,.capability-grid h3 {
+  color:#e8f1fa;
+}
+.inline-link,.text-button { color:#a9d8ff!important; }
+.project-image-fallback { opacity:.72!important; }
+
+/* Keep the real Mat3ami homepage cover visible as a fallback on every screen */
+@media (max-width:650px) {
+  .project-image-fallback {
+    display:block!important;
+    opacity:.72!important;
+  }
+  .project-live-frame {
+    display:block!important;
+  }
+}
+
+/* Tighter, concise copy rhythm on both desktop and mobile */
+.about-copy p,.work-heading p,.capability-intro>p { max-width:560px; }
+.about-copy p { margin-bottom:12px!important; }
+.principles p,.capability-grid p,.project-info p { line-height:1.55!important; }
