@@ -12,7 +12,6 @@ const projects=[
 {name:'MAT3AMI',type:'RESTAURANT WEBSITE',url:'https://mat3ami-one.vercel.app',num:'07',desc:'A restaurant-focused digital experience for discovering food and menus.'},
 {name:'TASKLY',type:'PRODUCTIVITY APP',url:'https://taskly-pi-lovat.vercel.app',num:'08',desc:'A productivity workspace for organizing everyday tasks.'}
 ];
-const saturnImage='https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030300/a030348/saturn_full_disk_PIA06193.png';
 const projectCovers:Record<string,string>={
 'NOIR AUTO HAUS':'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85',
 'DOCTOR SARAH':'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=85',
