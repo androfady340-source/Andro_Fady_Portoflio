@@ -15,3 +15,18 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .project-image-fallback{z-index:0;background-size:cover;background-position:center;opacity:1;filter:saturate(.9)}.project-image{background:#0a1420}.project-image[style*='display: none']{display:none!important}
+
+/* Requested-only refinements: Saturn and WhatsApp enquiry form */
+.saturn-system{inset:0;overflow:visible}
+.saturn-image{width:112%;height:100%;object-fit:contain;transform:none;animation:none;mix-blend-mode:normal;filter:drop-shadow(0 16px 36px rgba(195,166,122,.14))}
+.saturn-aura{width:78%;opacity:.55}
+.saturn-moon-orbit{width:112%;height:94%;border:0;transform:rotate(55deg) scaleY(.34)}
+.saturn-moon-orbit i{width:8px;height:8px}
+.contact-copy{width:min(520px,82%);max-width:520px}
+.contact-form{display:grid;gap:13px;margin-top:22px;max-width:440px}
+.contact-form label{display:grid;gap:7px;color:#d3dfeb;font:9px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid rgba(190,211,232,.24);border-radius:3px;background:rgba(4,9,16,.72);color:#eef5fc;padding:12px 13px;font:12px Manrope,sans-serif;outline:none;resize:vertical;transition:border-color .2s,background .2s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#8dcaff;background:rgba(4,9,16,.9)}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#75879a}
+.contact-form .mail-button{justify-self:start;margin-top:3px}
+@media(max-width:650px){.saturn-system{inset:0 -5%}.saturn-image{width:125%}.saturn-moon-orbit{width:116%}.contact-copy{width:calc(100% - 48px);max-width:none}.contact-scene{padding-top:48px;padding-bottom:65px}.contact-form{max-width:none}.contact-form input,.contact-form textarea{font-size:13px}}
