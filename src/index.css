@@ -30,3 +30,27 @@
 .contact-form input::placeholder,.contact-form textarea::placeholder{color:#75879a}
 .contact-form .mail-button{justify-self:start;margin-top:3px}
 @media(max-width:650px){.saturn-system{inset:0 -5%}.saturn-image{width:125%}.saturn-moon-orbit{width:116%}.contact-copy{width:calc(100% - 48px);max-width:none}.contact-scene{padding-top:48px;padding-bottom:65px}.contact-form{max-width:none}.contact-form input,.contact-form textarea{font-size:13px}}
+
+/* Final requested layout: standalone Saturn on black, clean project imagery, contact modal */
+.hero-visual{background:#000;overflow:visible}
+.saturn-system{inset:0;background:#000;overflow:visible}
+.saturn-aura{display:none}
+.saturn-image{width:112%;height:100%;object-fit:contain;mix-blend-mode:normal;filter:none;transform:none;animation:none}
+.saturn-moon-orbit{z-index:4;width:116%;height:94%;border:0;transform:rotate(55deg) scaleY(.34);animation:saturnOrbitA 46s linear infinite}
+.saturn-moon-orbit i{width:8px;height:8px;background:#d7e3ee;box-shadow:0 0 8px rgba(220,235,248,.4)}
+.saturn-system:before,.saturn-system:after{display:none!important}
+.project-image-wrap{background:#080d14}
+.project-image{z-index:2;object-fit:cover;object-position:center;filter:none}
+.project-image-fallback{z-index:1;opacity:1;filter:none}
+.project-image-overlay{z-index:3;background:linear-gradient(180deg,rgba(3,7,13,.12),transparent 55%,rgba(3,7,13,.55))}
+.contact{padding-bottom:130px}
+.contact-launch{min-height:390px;display:grid;place-items:center;margin-top:34px;background:transparent;border:0}
+.contact-launch-button{min-width:180px;justify-content:center;padding:19px 30px;font-size:11px;letter-spacing:.16em}
+.contact-modal-backdrop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:22px;background:rgba(0,0,0,.82);backdrop-filter:blur(12px)}
+.contact-modal{position:relative;width:min(560px,100%);max-height:min(90vh,850px);overflow:auto;padding:clamp(28px,5vw,54px);border:1px solid rgba(190,211,232,.2);background:#080d14;box-shadow:0 30px 100px rgba(0,0,0,.65)}
+.contact-modal-close{position:absolute;right:18px;top:18px;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:#dce7f2;cursor:pointer}
+.contact-modal h2{font-size:clamp(45px,7vw,66px);margin:20px 0}
+.contact-modal>p{max-width:390px;color:#aab7c5;font-size:13px;line-height:1.8}
+.contact-modal .contact-form{max-width:none}
+.contact-modal .contact-form label{font-size:9px}
+@media(max-width:650px){.hero-visual{background:#000;height:360px}.saturn-system{inset:0 -5%}.saturn-image{width:125%}.saturn-moon-orbit{width:120%}.contact-launch{min-height:280px;margin-top:22px}.contact-modal{padding:30px 22px}.contact-modal h2{font-size:49px}}
