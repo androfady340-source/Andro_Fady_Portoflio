@@ -128,3 +128,13 @@
   display:block;object-fit:cover;object-position:top center;
   z-index:2;background:#0b111b;
 }
+
+
+/* Saturn: fade the rectangular source image completely into the existing space backdrop */
+.hero-visual,.saturn-system{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}
+.saturn-image{
+  mix-blend-mode:screen!important;
+  -webkit-mask-image:radial-gradient(ellipse 72% 57% at 50% 50%,#000 56%,rgba(0,0,0,.96) 69%,transparent 96%)!important;
+  mask-image:radial-gradient(ellipse 72% 57% at 50% 50%,#000 56%,rgba(0,0,0,.96) 69%,transparent 96%)!important;
+}
+.money-tracker-shot{object-fit:cover;object-position:top center}
