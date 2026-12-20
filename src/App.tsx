@@ -54,7 +54,7 @@ function ParticleAssembly(){
   const ctx=canvas?.getContext('2d',{alpha:true});
   if(!stage||!canvas||!ctx)return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let raf=0,width=0,height=0,dpr=1,scrollY=window.scrollY;
+  let raf=0,width=0,height=0,dpr=1,visible=false;
   const resize=()=>{
    const rect=stage.getBoundingClientRect();
    width=rect.width;height=rect.height;dpr=Math.min(window.devicePixelRatio||1,2);
@@ -107,14 +107,16 @@ function ParticleAssembly(){
     ctx.beginPath();for(const [a,b] of edges){ctx.moveTo(points[a][0],points[a][1]);ctx.lineTo(points[b][0],points[b][1]);}ctx.stroke();
    }
    ctx.globalAlpha=1;
-   if(!reduced)raf=requestAnimationFrame(draw);
+   if(!reduced&&visible)raf=requestAnimationFrame(draw);
   };
-  resize();draw();
-  const onResize=()=>{resize();if(reduced)draw()};
-  const onScroll=()=>{scrollY=window.scrollY;if(reduced)draw()};
+  resize();
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){draw()}else{cancelAnimationFrame(raf)}},{rootMargin:'120px 0px 120px 0px'});
+  observer.observe(stage);
+  const onResize=()=>{resize();if(reduced&&visible)draw()};
+  const onScroll=()=>{if(reduced&&visible)draw()};
   window.addEventListener('resize',onResize);
   window.addEventListener('scroll',onScroll,{passive:true});
-  return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',onResize);window.removeEventListener('scroll',onScroll)};
+  return()=>{cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener('resize',onResize);window.removeEventListener('scroll',onScroll)};
  },[]);
  return <div ref={stageRef} className="particle-stage" aria-hidden="true"><canvas ref={canvasRef} className="particle-canvas"/></div>;
 }
