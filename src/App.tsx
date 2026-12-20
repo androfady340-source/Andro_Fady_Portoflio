@@ -28,27 +28,6 @@ earth:'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&
 stars:'https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=2200&q=85'
 };
 const nav=['Home','About','Work','Capabilities','Contact'];
-const particleVertices = [[0,-76],[66,-38],[66,38],[0,76],[-66,38],[-66,-38],[24,-58],[90,-20],[90,56],[24,94],[-42,56],[-42,-20]];
-const particleEdges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[6,7],[7,8],[8,9],[9,10],[10,11],[11,6],[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
-const assemblyParticles = particleEdges.flatMap(([a,b],edge)=>Array.from({length:3},(_,step)=>{const t=(step+1)/4,va=particleVertices[a],vb=particleVertices[b];return {x:va[0]+(vb[0]-va[0])*t,y:va[1]+(vb[1]-va[1])*t,id:edge*3+step};}));
-function ParticleAssembly(){
- const stageRef=useRef<HTMLDivElement|null>(null);
- const [started,setStarted]=useState(false);
- useEffect(()=>{
-  const node=stageRef.current;
-  if(!node)return;
-  const observer=new IntersectionObserver(([entry])=>{
-   if(entry.isIntersecting){setStarted(true);observer.disconnect();}
-  },{threshold:.25,rootMargin:"-28% 0px -28% 0px"});
-  observer.observe(node);
-  return ()=>observer.disconnect();
- },[]);
- return <div ref={stageRef} className={`particle-stage ${started?'is-assembling':''}`} aria-hidden="true">
-  <div className="particle-stage-glow"/><div className="particle-geometry">
-   {assemblyParticles.map(p=><i key={p.id} style={{left:`calc(50% + ${p.x}px)`,top:`calc(50% + ${p.y}px)`,'--sx':`${((p.id*37)%230)-115}px`,'--sy':`${((p.id*61)%190)-95}px`,'--ex':`${((p.id*43)%260)-130}px`,'--ey':`${((p.id*29)%210)-105}px`,'--delay':`${(p.id%9)*.035}s`,'--size':`${p.id%7===0?5:p.id%3===0?4:3}px`} as any}/>)}
-   <span className="particle-core"/></div><div className="particle-floor-line"/>
- </div>;
-}
 function Loader({done}:{done:()=>void}) {
   const [progress, setProgress] = useState(0);
   const doneRef = useRef(done);
@@ -96,6 +75,7 @@ function Reveal({children,className='',delay=0}:{children:React.ReactNode,classN
 function ProjectJourney(){
  const journeyRef=useRef<HTMLElement|null>(null);
  const [activeIndex,setActiveIndex]=useState(0);
+ const [phase,setPhase]=useState(0);
  useEffect(()=>{
   let frame=0;
   const update=()=>{
@@ -103,10 +83,12 @@ function ProjectJourney(){
    frame=requestAnimationFrame(()=>{
     const node=journeyRef.current;
     if(!node)return;
-    const rect=node.getBoundingClientRect();
     const travel=Math.max(1,node.offsetHeight-window.innerHeight);
-    const progress=Math.min(1,Math.max(0,-rect.top/travel));
-    setActiveIndex(Math.min(projects.length-1,Math.floor(progress*projects.length)));
+    const progress=Math.min(1,Math.max(0,-node.getBoundingClientRect().top/travel));
+    const scaled=progress*(projects.length-1);
+    const index=Math.min(projects.length-1,Math.floor(scaled+0.00001));
+    setActiveIndex(index);
+    setPhase(index===projects.length-1?1:scaled-index);
    });
   };
   update();
@@ -115,26 +97,42 @@ function ProjectJourney(){
   return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',update);window.removeEventListener('resize',update)};
  },[]);
  const p=projects[activeIndex];
- const dots=Array.from({length:108},(_,i)=>{const edge=i%12;const t=Math.floor(i/12)/8;const v=[[0,-72],[62,-36],[62,36],[0,72],[-62,36],[-62,-36],[23,-54],[85,-18],[85,54],[23,90],[-39,54],[-39,-18]][edge];return {id:i,x:v[0]+(i%3-1)*2,y:v[1]+(i%4-1.5)*2,delay:(i%18)*.018};});
- return <section className="project-journey" ref={journeyRef} aria-label="Selected projects showcase" style={{'--journey-count':projects.length} as React.CSSProperties}>
+ const particles=Array.from({length:192},(_,i)=>{
+  const face=i%6;
+  const u=((i*37)%97)/96;
+  const v=((i*61)%89)/88;
+  const size=2.1+(i%5)*.45;
+  const jitter=((i*17)%23)-11;
+  const positions=[
+   [-72+u*144,-58+v*116,-58],[-72+u*144,-58+v*116,58],
+   [-72,-58+u*116,-58+v*116],[72,-58+u*116,-58+v*116],
+   [-72+u*144,-58, -58+v*116],[-72+u*144,58,-58+v*116]
+  ];
+  const [x,y,z]=positions[face];
+  return {id:i,x,y,z,size,jitter};
+ });
+ return <section className="project-journey" ref={journeyRef} aria-label="Selected projects showcase" style={{'--journey-count':projects.length,'--journey-phase':phase} as React.CSSProperties}>
   <div className="journey-sticky">
    <div className="journey-topline"><span>SCROLL TO TRAVEL BETWEEN PROJECTS</span><span>{p.num} / 08</span></div>
    <div className="journey-universe">
     <div className="journey-aura"/>
-    <div className="assembly-cube" key={'cube-'+activeIndex}>
-     {dots.map(d=><i key={d.id} style={{left:'calc(50% + '+d.x+'px)',top:'calc(50% + '+d.y+'px)','--particle-delay':d.delay+'s'} as React.CSSProperties}/>)}
-     <span className="cube-edge cube-edge-a"/><span className="cube-edge cube-edge-b"/><span className="cube-edge cube-edge-c"/>
+    <div className="assembly-cube" aria-hidden="true">
+     {particles.map(d=><i key={d.id} style={{left:'calc(50% + '+d.x+'px)',top:'calc(50% + '+d.y+'px)','--z':d.z+'px','--size':d.size+'px','--scatter-x':(d.jitter*9)+'px','--scatter-y':((d.id%19)-9)*12+'px','--particle-delay':(d.id%24)*.012+'s'} as React.CSSProperties}/>)}
+     <span className="cube-wire cube-wire-a"/><span className="cube-wire cube-wire-b"/><span className="cube-wire cube-wire-c"/>
     </div>
-    <div className="portal-rig" key={'portal-'+activeIndex}>
+    <div className="portal-rig" aria-hidden="true">
      <div className="portal-outer"/><div className="portal-metal"/><div className="portal-inner"/>
+     <div className="portal-side portal-side-left"/><div className="portal-side portal-side-right"/>
      <div className="portal-aperture">
-      {p.name==='MONEY TRACKER'?<img src="/money-tracker-preview.svg" alt="Money Tracker live preview"/>:p.name==='MAT3AMI'?<img src={projectCovers[p.name]} alt="Mat3ami project preview"/>:<iframe src={p.url} title={p.name+' live preview'} loading="lazy" tabIndex={-1} referrerPolicy="no-referrer"/>}
+      <div className="portal-preview">
+       {p.name==='MONEY TRACKER'?<img src="/money-tracker-preview.svg" alt="Money Tracker live preview"/>:p.name==='MAT3AMI'?<img src={projectCovers[p.name]} alt="Mat3ami project preview"/>:<iframe src={p.url} title={p.name+' live preview'} loading="lazy" tabIndex={-1} referrerPolicy="no-referrer"/>}
+      </div>
      </div>
      <span className="portal-light portal-light-left"/><span className="portal-light portal-light-right"/>
     </div>
     <div className="journey-floor"/>
    </div>
-   <div className="journey-project-meta" key={'meta-'+activeIndex}>
+   <div className="journey-project-meta" key={p.name}>
     <div><span>{p.num} / {p.type}</span><h3>{p.name}</h3><p>{p.desc}</p></div>
     <a href={p.url} target="_blank" rel="noreferrer" aria-label={'Open '+p.name}><span>ENTER PROJECT</span><ArrowUpRight size={19}/></a>
    </div>
@@ -143,7 +141,6 @@ function ProjectJourney(){
   <div className="journey-scroll-steps" aria-hidden="true">{projects.map(p=><div key={p.name}/>)}</div>
  </section>;
 }
-
 function SpaceBackdrop(){return <div className="space-backdrop" aria-hidden="true"><div className="space-image"/><div className="space-vignette"/><div className="star-dust"/><div className="ambient-particles">{Array.from({length:22},(_,i)=>{const x=(i*47+13)%100;const y=(i*31+9)%100;const dx=((i*17)%41)-20;const dy=-12-((i*13)%34);const duration=12+(i%7)*2;const delay=-(i%11)*1.7;const size=2+(i%3);return <i key={i} style={{left:x+"%",top:y+"%","--dx":dx+"px","--dy":dy+"px","--duration":duration+"s","--delay":delay+"s",width:size+"px",height:size+"px"} as React.CSSProperties}/>})}</div></div>}
 export default function App(){const[loaded,setLoaded]=useState(false),[active,setActive]=useState('Home'),[menu,setMenu]=useState(false),[contactOpen,setContactOpen]=useState(false);const reduced=useReducedMotion();const go=(id:string)=>{document.getElementById(id.toLowerCase())?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});setActive(id);setMenu(false)};useEffect(()=>{const els=nav.map(n=>document.getElementById(n.toLowerCase())).filter(Boolean) as HTMLElement[];const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(nav.find(n=>n.toLowerCase()===e.target.id)||'Home')}),{rootMargin:'-35% 0px -55% 0px'});els.forEach(e=>ob.observe(e));return()=>ob.disconnect()},[loaded]);return <main className={loaded?'site-ready':'site-loading'}><AnimatePresence>{!loaded&&<Loader done={()=>setLoaded(true)}/>}</AnimatePresence><SpaceBackdrop/><header className="topbar"><button className="wordmark" onClick={()=>go('Home')}>AF<span>®</span></button><nav className={menu?'nav-links open':'nav-links'}>{nav.map(n=><button key={n} className={active===n?'nav-link active':'nav-link'} onClick={()=>go(n)}>{n}</button>)}</nav><button className="nav-cta" onClick={()=>go('Contact')}>LET'S TALK <ArrowUpRight size={14}/></button><button className="menu-toggle" aria-label="Toggle navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></header>
 <section className="hero section-shell" id="home"><div className="hero-copy"><motion.div className="eyebrow" initial={{opacity:0,x:-20}} animate={loaded?{opacity:1,x:0}:{}} transition={{delay:.2}}><span className="status-dot"/> INDEPENDENT DEVELOPER <span className="eyebrow-line"/></motion.div><motion.h1 initial={{opacity:0,y:55,filter:'blur(10px)'}} animate={loaded?{opacity:1,y:0,filter:'blur(0px)'}:{}} transition={{duration:1.1,delay:.35,ease:[.22,1,.36,1]}}>Ideas into<br/><em>digital reality.</em></motion.h1><motion.p className="hero-description" initial={{opacity:0,y:20}} animate={loaded?{opacity:1,y:0}:{}} transition={{delay:.65,duration:.8}}>I'm <strong>Andro Fady</strong>, a full stack developer creating modern websites and useful digital products.</motion.p><motion.div className="hero-actions" initial={{opacity:0,y:20}} animate={loaded?{opacity:1,y:0}:{}} transition={{delay:.8}}><button className="primary-button" onClick={()=>go('Work')}>EXPLORE MY WORK <ArrowUpRight size={16}/></button><button className="text-button" onClick={()=>go('Contact')}>GET IN TOUCH ↗</button></motion.div><div className="hero-footnote"><span>BASED IN EGYPT</span><span>SCROLL TO EXPLORE <ArrowDown size={12}/></span></div></div><motion.div className="hero-visual" initial={{opacity:0,scale:.94}} animate={loaded?{opacity:1,scale:1}:{}} transition={{duration:1.5,delay:.25}}><div className="planet-scene" aria-label="A blue and silver planet floating in space"><div className="planet-halo"/><div className="planet-orbit"><i/></div><div className="planet-sphere"><span/></div><div className="planet-moon-orbit"><i/></div></div></motion.div><div className="hero-index">01 <span>/ 05</span></div></section>
