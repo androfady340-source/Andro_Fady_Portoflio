@@ -66,10 +66,10 @@ function Loader({done}:{done:()=>void}) {
 
       sourceContext.drawImage(portrait, 0, 0);
       const pixels = sourceContext.getImageData(0, 0, source.width, source.height).data;
-      const scale = Math.min((window.innerWidth * 0.66) / source.width, (window.innerHeight * 0.55) / source.height, 2.8);
+      const scale = Math.min((window.innerWidth * 0.82) / source.width, (window.innerHeight * 0.68) / source.height, 2.8);
       const offsetX = (window.innerWidth - source.width * scale) / 2;
       const offsetY = window.innerHeight * 0.39 - (source.height * scale) / 2;
-      const step = window.innerWidth < 650 ? 5 : 4;
+      const step = 2;
 
       for (let y = 0; y < source.height; y += step) {
         for (let x = 0; x < source.width; x += step) {
@@ -85,7 +85,7 @@ function Loader({done}:{done:()=>void}) {
             targetY: offsetY + y * scale,
             delay: Math.random() * 0.28,
             alpha: sourceAlpha * (0.38 + luminance * 0.62),
-            size: window.innerWidth < 650 ? 1.35 : 1.65
+            size: window.innerWidth < 650 ? 2.0 : 2.35
           });
         }
       }
@@ -142,7 +142,7 @@ function Loader({done}:{done:()=>void}) {
         <div className="loader-universe">
           <div className="loader-ring ring-one" />
           <div className="loader-ring ring-two" />
-          <span>AF</span>
+          <img className="loader-portrait" src="/andro-portrait.webp" alt="Andro Fady" />
         </div>
         <div className="loader-name">ANDRO FADY</div>
         <div className="loader-track">
