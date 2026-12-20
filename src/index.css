@@ -710,27 +710,3 @@
 @keyframes ambient-float{0%{transform:translate3d(0,0,0) scale(.75);opacity:.38}35%{opacity:.95}100%{transform:translate3d(var(--dx),var(--dy),0) scale(1.35);opacity:.58}}
 @media(max-width:650px){.ambient-particles{opacity:.82}.ambient-particles i{min-width:3px;min-height:3px;box-shadow:0 0 7px 1px rgba(125,190,240,.8),0 0 14px rgba(110,185,245,.35)}}
 @media(prefers-reduced-motion:reduce){.ambient-particles i{animation:none!important;opacity:.48}}
-
-
-/* Make the profile photo fill the entire circular brand mark. */
-.wordmark {
-  width: 42px !important;
-  height: 42px !important;
-  min-width: 42px !important;
-  padding: 0 !important;
-  display: block !important;
-  overflow: hidden !important;
-  border-radius: 50% !important;
-  line-height: 0 !important;
-}
-.wordmark img {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  box-shadow: none !important;
-}
