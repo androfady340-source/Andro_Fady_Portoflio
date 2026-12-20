@@ -863,3 +863,29 @@
   .planet-sphere { width: clamp(350px, 34vw, 485px); }
   .hero-index { right: 5px; bottom: 56px; }
 }
+
+
+/* Center the complete desktop navigation group in the viewport */
+@media (min-width: 901px) {
+  .topbar {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(980px, calc(100% - 80px)) !important;
+    justify-content: center !important;
+    gap: clamp(28px, 4vw, 64px) !important;
+    padding: 0 30px !important;
+  }
+  .topbar .wordmark {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+  }
+  .topbar .nav-links {
+    flex: 0 1 auto !important;
+    justify-content: center !important;
+  }
+  .topbar .nav-cta {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+}
