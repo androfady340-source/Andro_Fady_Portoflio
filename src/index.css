@@ -892,7 +892,7 @@
 
 
 /* Scroll-driven particle cube to digital portal project journey */
-.project-journey{position:relative;height:calc(var(--journey-count)*82vh);min-height:650vh;margin:0 -1px;isolation:isolate}
+.project-journey{position:relative;height:800svh;min-height:650vh;margin:0 -1px;isolation:isolate}
 .journey-sticky{position:sticky;top:0;height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border:1px solid rgba(143,190,228,.13);background:radial-gradient(ellipse at 50% 45%,rgba(26,57,87,.24),transparent 48%),rgba(3,7,13,.64)}
 .journey-topline{position:absolute;top:28px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;color:#8fa5ba;font:9px 'DM Mono',monospace;letter-spacing:.16em;z-index:8}
 .journey-universe{position:relative;width:100%;height:min(66vh,660px);min-height:390px;display:grid;place-items:center;perspective:1000px}
@@ -928,7 +928,7 @@
 @keyframes journeyAura{to{transform:scale(1.14);opacity:.65}}
 @keyframes journeyMetaIn{from{opacity:0;transform:translateY(15px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @media(max-width:650px){
- .project-journey{height:calc(var(--journey-count)*76svh);min-height:570vh}
+ .project-journey{height:800svh;min-height:570vh}
  .journey-sticky{min-height:540px;padding-top:34px}
  .journey-topline{top:18px;padding:0 14px;font-size:7px;letter-spacing:.1em}
  .journey-universe{height:53svh;min-height:310px;max-height:440px}
@@ -953,7 +953,7 @@
 
 /* PROJECT JOURNEY — scroll-scrubbed cube assembly and portal reveal */
 .project-journey{
-  height:calc(var(--journey-count) * 100svh);
+  height:800svh;
   min-height:0;
   margin:0;
   position:relative;
@@ -1068,11 +1068,11 @@
 .journey-progress span{width:24px}
 .journey-scroll-steps>div{height:100svh}
 @media(max-width:650px){
- .project-journey{height:calc(var(--journey-count) * 100svh)}
+ .project-journey{height:800svh}
  .journey-sticky{min-height:520px;padding:58px 0 22px}
  .journey-topline{top:20px;padding:0 15px;font-size:7px}
  .journey-universe{height:auto;min-height:0;max-height:none;width:100%}
- .assembly-cube{width:190px;height:180px;transform:scale(.74) rotateX(-18deg) rotateY(22deg)}
+ .assembly-cube{width:190px;height:180px;transform:translateY(var(--cube-y,0px)) scale(calc(var(--cube-scale,1)*.74)) rotateX(-18deg) rotateY(var(--cube-rotate,22deg))}
  .assembly-cube i{width:calc(var(--size)*.82);height:calc(var(--size)*.82)}
  .cube-wire{width:108px;height:88px}
  .cube-wire-a{transform:translate(-50%,-50%) translateZ(44px)}
