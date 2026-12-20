@@ -854,3 +854,13 @@
 @media(prefers-reduced-motion:reduce){
  .project-particle-reveal{display:none}
 }
+
+
+/* Center the existing top navigation bar on mobile only. */
+@media (max-width:650px) {
+  .topbar {
+    left:50%!important;
+    right:auto!important;
+    transform:translateX(-50%)!important;
+  }
+}
