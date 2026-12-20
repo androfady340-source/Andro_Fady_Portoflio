@@ -635,14 +635,7 @@
 .loader-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
 
 
-/* Larger, sharper portrait replaces the AF loader monogram. */
-.loader-universe{width:156px;height:166px;border:0;box-shadow:none;background:transparent;letter-spacing:normal}
-.loader-portrait{position:relative;z-index:2;display:block;width:150px;height:160px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 22px rgba(91,165,235,.22))}
-.loader-ring{inset:-4px}
-.ring-two{inset:-15px}
-@media(max-width:650px){
-  .loader-universe{width:142px;height:152px}
-  .loader-portrait{width:138px;height:148px}
-  .loader-ring{inset:-5px}
-  .ring-two{inset:-14px}
-}
+
+
+/* Loader is a monochrome particle portrait only; no raster portrait overlay or decorative rings. */
+.loader-universe{display:none!important}
