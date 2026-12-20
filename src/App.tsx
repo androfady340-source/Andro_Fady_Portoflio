@@ -139,9 +139,6 @@ function Loader({done}:{done:()=>void}) {
     <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
       <canvas ref={canvasRef} className="loader-pixels" aria-hidden="true" />
       <div className="loader-content">
-        <div className="loader-universe">
-
-        </div>
         <div className="loader-name">ANDRO FADY</div>
         <div className="loader-track">
           <motion.div className="loader-fill" animate={{ width: progress + "%" }} transition={{ ease: "linear", duration: 0.08 }} />
