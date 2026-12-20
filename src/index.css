@@ -810,3 +810,26 @@
 @media(prefers-reduced-motion:reduce){
  .particle-stage{min-height:260px}
 }
+
+
+/* Desktop navigation: keep the links optically centered in the floating bar. */
+@media (min-width: 901px) {
+  .topbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    align-items: center !important;
+    justify-content: initial !important;
+  }
+  .topbar .wordmark { justify-self: start !important; }
+  .topbar .nav-links {
+    justify-self: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(24px, 3.2vw, 38px) !important;
+    white-space: nowrap !important;
+  }
+  .topbar .nav-cta {
+    justify-self: end !important;
+    margin: 0 !important;
+  }
+}
