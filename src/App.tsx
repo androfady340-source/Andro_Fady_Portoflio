@@ -65,8 +65,7 @@ function ParticleAssembly(){
   const clamp=(v:number)=>Math.max(0,Math.min(1,v));
   const smooth=(a:number,b:number,v:number)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
   const draw=()=>{
-   const rect=stage.getBoundingClientRect();
-   const progress=clamp((performance.now()-startedAt)/8000);
+   const progress=reduced?.55:clamp((performance.now()-startedAt)/8000);
    const assemble=smooth(.06,.43,progress);
    const disperse=smooth(.68,.98,progress);
    const integrity=assemble*(1-disperse);
