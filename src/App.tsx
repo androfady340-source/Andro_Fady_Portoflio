@@ -71,7 +71,8 @@ function ParticleAssembly(){
    scrollProgress=clamp((vh*.78-rect.top)/(rect.height+vh*.72));
   };
   const draw=()=>{
-   const progress=reduced?.55:scrollProgress;
+   raf=0;
+   const progress=reduced ? .55 : scrollProgress;
    const assemble=smooth(.08,.43,progress);
    const disperse=smooth(.68,.98,progress);
    const integrity=assemble*(1-disperse);
