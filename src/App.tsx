@@ -31,6 +31,8 @@ const nav=['Home','About','Work','Capabilities','Contact'];
 function Loader({done}:{done:()=>void}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [progress, setProgress] = useState(0);
+  const doneRef = useRef(done);
+  doneRef.current = done;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -122,7 +124,7 @@ function Loader({done}:{done:()=>void}) {
       if (nextProgress >= 100) window.clearInterval(progressTimer);
     }, 32);
 
-    const finishTimer = window.setTimeout(done, 5500);
+    const finishTimer = window.setTimeout(() => doneRef.current(), 5500);
 
     return () => {
       active = false;
@@ -131,7 +133,7 @@ function Loader({done}:{done:()=>void}) {
       window.clearTimeout(finishTimer);
       window.removeEventListener("resize", resizeCanvas);
     };
-  }, [done]);
+  }, []);
 
   return (
     <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
