@@ -710,3 +710,21 @@
 @keyframes ambient-float{0%{transform:translate3d(0,0,0) scale(.75);opacity:.38}35%{opacity:.95}100%{transform:translate3d(var(--dx),var(--dy),0) scale(1.35);opacity:.58}}
 @media(max-width:650px){.ambient-particles{opacity:.82}.ambient-particles i{min-width:3px;min-height:3px;box-shadow:0 0 7px 1px rgba(125,190,240,.8),0 0 14px rgba(110,185,245,.35)}}
 @media(prefers-reduced-motion:reduce){.ambient-particles i{animation:none!important;opacity:.48}}
+
+/* Particle Assembly transition: particles form a faceted 3D polyhedron, then disperse. */
+.particle-stage{position:relative;height:clamp(280px,34vw,430px);margin:18px auto 12px;width:min(100%,1100px);display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.particle-stage-glow{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(91,157,226,.18),rgba(69,113,191,.07) 42%,transparent 72%);filter:blur(22px);opacity:0;transform:scale(.35)}
+.particle-geometry{position:relative;width:260px;height:230px;filter:drop-shadow(0 0 8px rgba(121,190,255,.3))}
+.particle-geometry>i{position:absolute;width:var(--size);height:var(--size);margin:-1px 0 0 -1px;border-radius:50%;background:#eaf7ff;opacity:0;box-shadow:0 0 5px 1px rgba(166,214,255,.8),0 0 13px 2px rgba(81,151,255,.55);transform:translate(var(--sx),var(--sy)) scale(.25)}
+.particle-core{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 12px 5px rgba(157,208,255,.8),0 0 36px 14px rgba(83,133,255,.35)}
+.particle-floor-line{position:absolute;bottom:14%;left:50%;width:min(64%,520px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(135,177,215,.18),transparent);opacity:0}
+.particle-stage.is-assembling .particle-stage-glow{animation:assembly-glow 4.8s ease-out both}
+.particle-stage.is-assembling .particle-geometry>i{animation:assembly-particle 4.8s cubic-bezier(.18,.72,.22,1) var(--delay) both}
+.particle-stage.is-assembling .particle-core{animation:assembly-core 4.8s ease-out both}
+.particle-stage.is-assembling .particle-floor-line{animation:assembly-floor 4.8s ease-out both}
+@keyframes assembly-particle{0%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.2)}12%{opacity:.9}48%,61%{opacity:.95;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--ex),var(--ey)) scale(.15)}}
+@keyframes assembly-glow{0%,10%{opacity:0;transform:scale(.3)}42%,62%{opacity:1;transform:scale(1.18)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes assembly-core{0%,28%{opacity:0;transform:scale(.2)}42%,60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes assembly-floor{0%,35%{opacity:0}50%,62%{opacity:1}100%{opacity:0}}
+@media(max-width:650px){.particle-stage{height:260px;margin:2px auto 4px}.particle-geometry{transform:scale(.78)}.particle-stage-glow{width:170px;height:170px}.particle-floor-line{bottom:12%;width:78%}}
+@media(prefers-reduced-motion:reduce){.particle-stage.is-assembling .particle-geometry>i{animation:none;opacity:.65;transform:none}.particle-stage.is-assembling .particle-core{animation:none;opacity:.7}.particle-stage.is-assembling .particle-stage-glow{animation:none;opacity:.5;transform:scale(1)}.particle-stage.is-assembling .particle-floor-line{animation:none;opacity:.5}}
