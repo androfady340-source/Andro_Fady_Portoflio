@@ -889,3 +889,63 @@
     margin: 0 !important;
   }
 }
+
+
+/* Scroll-driven particle cube to digital portal project journey */
+.project-journey{position:relative;height:calc(var(--journey-count)*82vh);min-height:650vh;margin:0 -1px;isolation:isolate}
+.journey-sticky{position:sticky;top:0;height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border:1px solid rgba(143,190,228,.13);background:radial-gradient(ellipse at 50% 45%,rgba(26,57,87,.24),transparent 48%),rgba(3,7,13,.64)}
+.journey-topline{position:absolute;top:28px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;color:#8fa5ba;font:9px 'DM Mono',monospace;letter-spacing:.16em;z-index:8}
+.journey-universe{position:relative;width:100%;height:min(66vh,660px);min-height:390px;display:grid;place-items:center;perspective:1000px}
+.journey-aura{position:absolute;width:min(58vw,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(96,165,222,.18),rgba(49,104,162,.07) 48%,transparent 72%);filter:blur(18px);animation:journeyAura 5s ease-in-out infinite alternate}
+.assembly-cube{position:absolute;width:250px;height:230px;opacity:1;transform-style:preserve-3d;animation:cubeToPortal 2.2s cubic-bezier(.2,.75,.25,1) both;filter:drop-shadow(0 0 18px rgba(116,185,241,.48))}
+.assembly-cube i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e9f6ff;box-shadow:0 0 7px 2px rgba(152,211,255,.9),0 0 16px rgba(83,151,222,.65);opacity:0;animation:cubeParticleIn 1.65s cubic-bezier(.16,.7,.22,1) var(--particle-delay) both}
+.cube-edge{position:absolute;left:50%;top:50%;width:120px;height:1px;background:linear-gradient(90deg,transparent,#d8edff,transparent);transform-origin:left;opacity:.4}
+.cube-edge-a{transform:rotate(-30deg)}.cube-edge-b{transform:rotate(30deg)}.cube-edge-c{transform:rotate(90deg)}
+.portal-rig{position:absolute;width:min(72vw,560px);aspect-ratio:1.45;display:grid;place-items:center;opacity:0;transform:scale(.7);animation:portalOpen 2.4s cubic-bezier(.18,.76,.22,1) .8s both;filter:drop-shadow(0 25px 45px rgba(0,0,0,.55))}
+.portal-outer{position:absolute;width:68%;height:92%;border-radius:50%;border:18px solid #182635;box-shadow:inset 0 0 0 2px rgba(174,215,248,.34),0 0 0 2px rgba(133,191,235,.25),0 0 28px rgba(92,162,216,.24);background:linear-gradient(90deg,#101a26,#34495b 15%,#101a26 30%,#0a121c 70%,#34495b 86%,#101a26)}
+.portal-metal{position:absolute;width:55%;height:78%;border-radius:50%;border:9px solid #30465b;box-shadow:inset 0 0 0 2px #9cc7e8,0 0 0 2px rgba(204,232,255,.48),0 0 24px rgba(116,193,248,.55);background:radial-gradient(ellipse,#08111d 0%,#050a12 68%)}
+.portal-inner{position:absolute;width:48%;height:68%;border-radius:50%;border:2px solid #d6edff;box-shadow:0 0 8px #8ccfff,inset 0 0 16px rgba(125,195,244,.22)}
+.portal-aperture{position:absolute;width:43%;height:60%;border-radius:50%;overflow:hidden;background:#050a12;box-shadow:0 0 45px rgba(84,161,220,.22);clip-path:ellipse(50% 50% at 50% 50%)}
+.portal-aperture iframe,.portal-aperture img{width:100%;height:100%;border:0;object-fit:cover;object-position:top center;transform:scale(1.12);background:#07101a}
+.portal-aperture iframe{width:230%;height:230%;transform:scale(.44);transform-origin:top left}
+.portal-light{position:absolute;top:17%;height:66%;width:5px;border-radius:9px;background:#e5f5ff;box-shadow:0 0 8px 3px #b9e1ff,0 0 25px 8px rgba(115,190,246,.65)}
+.portal-light-left{left:18%}.portal-light-right{right:18%}
+.journey-floor{position:absolute;bottom:4%;width:min(78%,760px);height:1px;background:linear-gradient(90deg,transparent,rgba(154,200,237,.42),transparent);box-shadow:0 0 24px rgba(102,167,217,.24)}
+.journey-project-meta{width:min(920px,calc(100% - 48px));margin:0 auto;display:flex;align-items:end;justify-content:space-between;gap:24px;z-index:4;animation:journeyMetaIn .65s cubic-bezier(.2,.7,.2,1) both}
+.journey-project-meta>div>span{font:9px 'DM Mono',monospace;letter-spacing:.14em;color:#8fb5d5}
+.journey-project-meta h3{font-size:clamp(24px,4vw,42px);letter-spacing:-.055em;margin:8px 0 5px;color:#edf6ff}
+.journey-project-meta p{font-size:12px;color:#9aaaba;margin:0}
+.journey-project-meta>a{display:flex;align-items:center;gap:18px;padding:13px 16px;border:1px solid rgba(148,199,239,.45);border-radius:30px;color:#dceeff;font:9px 'DM Mono',monospace;letter-spacing:.1em;white-space:nowrap;transition:.3s}
+.journey-project-meta>a:hover{background:#dceeff;color:#07111b;box-shadow:0 0 24px rgba(126,190,240,.25)}
+.journey-progress{display:flex;justify-content:center;gap:7px;margin:24px auto 0;z-index:4}
+.journey-progress span{width:20px;height:2px;background:rgba(157,185,211,.25);transition:width .35s,background .35s}
+.journey-progress span.active{width:42px;background:#a9d8ff;box-shadow:0 0 9px rgba(133,198,247,.6)}
+.journey-scroll-steps{position:absolute;inset:0;pointer-events:none}
+.journey-scroll-steps>div{height:82vh}
+@keyframes cubeParticleIn{0%{opacity:0;transform:translate(var(--scatter-x,80px),var(--scatter-y,-90px)) scale(.1)}25%{opacity:1}75%{opacity:1;transform:translate(0,0) scale(1.2)}100%{opacity:0;transform:translate(0,0) scale(.2)}}
+@keyframes cubeToPortal{0%,55%{opacity:1;transform:rotateX(-18deg) rotateY(25deg) scale(1)}100%{opacity:0;transform:rotateX(18deg) rotateY(100deg) scale(.45)}}
+@keyframes portalOpen{0%{opacity:0;transform:scale(.65) rotateX(15deg)}45%{opacity:1;transform:scale(1.03) rotateX(0)}100%{opacity:1;transform:scale(1) rotateX(0)}}
+@keyframes journeyAura{to{transform:scale(1.14);opacity:.65}}
+@keyframes journeyMetaIn{from{opacity:0;transform:translateY(15px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(max-width:650px){
+ .project-journey{height:calc(var(--journey-count)*76svh);min-height:570vh}
+ .journey-sticky{min-height:540px;padding-top:34px}
+ .journey-topline{top:18px;padding:0 14px;font-size:7px;letter-spacing:.1em}
+ .journey-universe{height:53svh;min-height:310px;max-height:440px}
+ .assembly-cube{transform:scale(.72);width:220px;height:210px}
+ .portal-rig{width:min(96vw,430px);aspect-ratio:1.12}
+ .portal-outer{border-width:12px;width:73%;height:88%}
+ .portal-metal{border-width:7px;width:59%;height:74%}
+ .portal-inner{width:51%;height:64%}
+ .portal-aperture{width:46%;height:57%}
+ .portal-light{width:3px;top:18%;height:64%}
+ .journey-floor{bottom:2%;width:86%}
+ .journey-project-meta{width:calc(100% - 34px);align-items:center;gap:12px}
+ .journey-project-meta h3{font-size:clamp(19px,6vw,27px)}
+ .journey-project-meta p{font-size:10px;max-width:210px;line-height:1.6}
+ .journey-project-meta>div>span{font-size:7px}
+ .journey-project-meta>a{padding:10px 11px;gap:8px;font-size:7px}
+ .journey-progress{margin-top:18px;gap:4px}
+ .journey-progress span{width:11px}.journey-progress span.active{width:25px}
+}
+@media(prefers-reduced-motion:reduce){.assembly-cube,.assembly-cube i,.portal-rig,.journey-aura,.journey-project-meta{animation:none!important}.assembly-cube{opacity:0}.portal-rig{opacity:1;transform:none}.journey-project-meta{opacity:1}}
