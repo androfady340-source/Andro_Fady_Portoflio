@@ -75,7 +75,7 @@ function Reveal({children,className='',delay=0}:{children:React.ReactNode,classN
 function ProjectJourney(){
  const journeyRef=useRef<HTMLElement|null>(null);
  const [activeIndex,setActiveIndex]=useState(0);
- const [phase,setPhase]=useState(0);
+ const activeRef=useRef(0);
  useEffect(()=>{
   let frame=0;
   const update=()=>{
@@ -87,8 +87,18 @@ function ProjectJourney(){
     const progress=Math.min(1,Math.max(0,-node.getBoundingClientRect().top/travel));
     const scaled=progress*(projects.length-1);
     const index=Math.min(projects.length-1,Math.floor(scaled+0.00001));
-    setActiveIndex(index);
-    setPhase(index===projects.length-1?1:scaled-index);
+    const phase=index===projects.length-1?1:scaled-index;
+    node.style.setProperty('--journey-phase',String(phase));
+    node.style.setProperty('--cube-opacity',String(1-Math.min(1,Math.max(0,(phase-.17)*5))));
+    node.style.setProperty('--cube-scale',String(1-Math.min(.72,phase*.9)));
+    node.style.setProperty('--cube-y',(-Math.max(0,phase-.12)*46)+'px');
+    node.style.setProperty('--cube-rotate',(22+phase*32)+'deg');
+    node.style.setProperty('--portal-opacity',String(Math.min(1,Math.max(0,(phase-.12)*4.2))));
+    node.style.setProperty('--portal-scale',String(.78+Math.min(.22,Math.max(0,(phase-.12)*.9))));
+    node.style.setProperty('--portal-tilt',(12-Math.min(12,Math.max(0,(phase-.2)*18)))+'deg');
+    node.style.setProperty('--aperture-inset',(43-Math.min(43,Math.max(0,(phase-.38)*115)))+'%');
+    node.style.setProperty('--preview-opacity',String(Math.min(1,Math.max(0,(phase-.54)*5))));
+    if(index!==activeRef.current){activeRef.current=index;setActiveIndex(index);}
    });
   };
   update();
@@ -98,20 +108,16 @@ function ProjectJourney(){
  },[]);
  const p=projects[activeIndex];
  const particles=Array.from({length:192},(_,i)=>{
-  const face=i%6;
-  const u=((i*37)%97)/96;
-  const v=((i*61)%89)/88;
-  const size=2.1+(i%5)*.45;
-  const jitter=((i*17)%23)-11;
+  const face=i%6,u=((i*37)%97)/96,v=((i*61)%89)/88;
   const positions=[
    [-72+u*144,-58+v*116,-58],[-72+u*144,-58+v*116,58],
    [-72,-58+u*116,-58+v*116],[72,-58+u*116,-58+v*116],
-   [-72+u*144,-58, -58+v*116],[-72+u*144,58,-58+v*116]
+   [-72+u*144,-58,-58+v*116],[-72+u*144,58,-58+v*116]
   ];
   const [x,y,z]=positions[face];
-  return {id:i,x,y,z,size,jitter};
+  return {id:i,x,y,z,size:2.1+(i%5)*.45,jitter:((i*17)%23)-11};
  });
- return <section className="project-journey" ref={journeyRef} aria-label="Selected projects showcase" style={{'--journey-count':projects.length,'--journey-phase':phase} as React.CSSProperties}>
+ return <section className="project-journey" ref={journeyRef} aria-label="Selected projects showcase">
   <div className="journey-sticky">
    <div className="journey-topline"><span>SCROLL TO TRAVEL BETWEEN PROJECTS</span><span>{p.num} / 08</span></div>
    <div className="journey-universe">
@@ -123,11 +129,9 @@ function ProjectJourney(){
     <div className="portal-rig" aria-hidden="true">
      <div className="portal-outer"/><div className="portal-metal"/><div className="portal-inner"/>
      <div className="portal-side portal-side-left"/><div className="portal-side portal-side-right"/>
-     <div className="portal-aperture">
-      <div className="portal-preview">
-       {p.name==='MONEY TRACKER'?<img src="/money-tracker-preview.svg" alt="Money Tracker live preview"/>:p.name==='MAT3AMI'?<img src={projectCovers[p.name]} alt="Mat3ami project preview"/>:<iframe src={p.url} title={p.name+' live preview'} loading="lazy" tabIndex={-1} referrerPolicy="no-referrer"/>}
-      </div>
-     </div>
+     <div className="portal-aperture"><div className="portal-preview">
+      {p.name==='MONEY TRACKER'?<img src="/money-tracker-preview.svg" alt="Money Tracker live preview"/>:p.name==='MAT3AMI'?<img src={projectCovers[p.name]} alt="Mat3ami project preview"/>:<iframe src={p.url} title={p.name+' live preview'} loading="lazy" tabIndex={-1} referrerPolicy="no-referrer"/>}
+     </div></div>
      <span className="portal-light portal-light-left"/><span className="portal-light portal-light-right"/>
     </div>
     <div className="journey-floor"/>
