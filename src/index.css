@@ -730,56 +730,47 @@
 @media(prefers-reduced-motion:reduce){.particle-stage.is-assembling .particle-geometry>i{animation:none;opacity:.85;transform:none}.particle-stage.is-assembling .particle-core{animation:none;opacity:.8}.particle-stage.is-assembling .particle-stage-glow{animation:none;opacity:.65;transform:scale(1)}.particle-stage.is-assembling .particle-floor-line{animation:none;opacity:.6}}
 
 
-/* Hero CTA — concept 04: illuminated capsule with a moving orbital trace. */
-.hero-actions{gap:24px;align-items:center}
+
+/* HERO CTA V2 — force the approved illuminated capsule treatment */
 .hero-actions .primary-button{
-  position:relative;isolation:isolate;overflow:hidden;
-  min-height:58px;padding:0 8px 0 24px;gap:22px;
-  border:1px solid rgba(130,196,255,.82);border-radius:999px;
-  color:#eaf5ff;background:rgba(6,17,31,.78);
-  box-shadow:0 0 0 1px rgba(83,164,245,.12),0 0 24px rgba(42,137,230,.18),inset 0 0 18px rgba(81,158,232,.08);
-  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease,border-color .45s ease,background .45s ease;
-}
-.hero-actions .primary-button:before{
-  content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;
-  background:linear-gradient(105deg,transparent 20%,rgba(116,194,255,.2) 48%,transparent 72%);
-  transform:translateX(-120%);transition:transform .8s ease;
+  appearance:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:58px!important;padding:0 8px 0 24px!important;gap:22px!important;
+  color:#eaf5ff!important;background:rgba(6,17,31,.88)!important;
+  border:1px solid rgba(130,196,255,.9)!important;border-radius:999px!important;
+  box-shadow:0 0 0 1px rgba(83,164,245,.15),0 0 25px rgba(42,137,230,.24),inset 0 0 18px rgba(81,158,232,.1)!important;
+  transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease,background .4s ease!important;
 }
 .hero-actions .primary-button svg{
-  box-sizing:content-box;width:18px;height:18px;padding:12px;
-  border-radius:50%;color:#07111c;background:#e6f3ff;
-  box-shadow:0 0 18px rgba(148,204,255,.52);
-  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease;
+  box-sizing:content-box!important;width:18px!important;height:18px!important;padding:12px!important;
+  border-radius:50%!important;color:#07111c!important;background:#e6f3ff!important;
+  box-shadow:0 0 18px rgba(148,204,255,.6)!important;transition:transform .4s ease!important;
 }
 .hero-actions .primary-button:hover{
-  transform:translateY(-3px);border-color:#c0e5ff;background:rgba(8,27,48,.94);
-  box-shadow:0 0 28px rgba(65,157,245,.3),0 12px 35px rgba(0,0,0,.24),inset 0 0 22px rgba(81,158,232,.12);
+  transform:translateY(-3px)!important;border-color:#c0e5ff!important;
+  background:rgba(8,27,48,.98)!important;box-shadow:0 0 30px rgba(65,157,245,.36),0 12px 35px rgba(0,0,0,.25)!important;
 }
-.hero-actions .primary-button:hover:before{transform:translateX(120%)}
-.hero-actions .primary-button:hover svg{transform:translate(2px,-2px) rotate(8deg);box-shadow:0 0 25px rgba(148,204,255,.8)}
+.hero-actions .primary-button:hover svg{transform:translate(3px,-3px) rotate(8deg)!important}
 .hero-actions .text-button{
-  position:relative;display:inline-flex;align-items:center;gap:12px;
-  min-height:48px;padding:0 2px;color:#b7cce0;
-  font-size:10px;letter-spacing:.13em;transition:color .3s ease,transform .3s ease;
+  display:inline-flex!important;align-items:center!important;gap:12px!important;min-height:48px!important;
+  padding:0 2px!important;color:#b7cce0!important;font-size:10px!important;letter-spacing:.13em!important;
+  background:transparent!important;border:0!important;transition:color .3s ease,transform .3s ease!important;
 }
 .hero-actions .text-button:before{
-  content:"";width:6px;height:6px;border-radius:50%;background:#75c9ff;
-  box-shadow:0 0 12px #69baff;transition:transform .3s ease,box-shadow .3s ease;
+  content:""!important;display:block!important;width:6px!important;height:6px!important;flex:none!important;
+  border-radius:50%!important;background:#75c9ff!important;box-shadow:0 0 12px #69baff!important;
 }
-.hero-actions .text-button:hover{color:#fff;transform:translateX(4px)}
-.hero-actions .text-button:hover:before{transform:scale(1.5);box-shadow:0 0 18px #69baff}
+.hero-actions .text-button:hover{color:#fff!important;transform:translateX(4px)!important}
 @media(max-width:650px){
- .hero-actions{gap:15px;flex-wrap:nowrap;margin-top:24px}
- .hero-actions .primary-button{min-height:50px;padding:0 6px 0 17px;gap:12px;font-size:9px;white-space:nowrap}
- .hero-actions .primary-button svg{width:15px;height:15px;padding:9px}
- .hero-actions .text-button{min-height:46px;font-size:8px;gap:8px;white-space:nowrap}
+ .hero-actions{gap:15px!important;flex-wrap:nowrap!important;margin-top:24px!important}
+ .hero-actions .primary-button{min-height:50px!important;padding:0 6px 0 17px!important;gap:12px!important;font-size:9px!important;white-space:nowrap!important}
+ .hero-actions .primary-button svg{width:15px!important;height:15px!important;padding:9px!important}
+ .hero-actions .text-button{min-height:46px!important;font-size:8px!important;gap:8px!important;white-space:nowrap!important}
 }
 @media(max-width:360px){
- .hero-actions{gap:9px}
- .hero-actions .primary-button{padding-left:13px;gap:8px;font-size:8px}
- .hero-actions .text-button{font-size:7px;letter-spacing:.08em}
+ .hero-actions{gap:9px!important}
+ .hero-actions .primary-button{padding-left:13px!important;gap:8px!important;font-size:8px!important}
+ .hero-actions .text-button{font-size:7px!important;letter-spacing:.08em!important}
 }
 @media(prefers-reduced-motion:reduce){
- .hero-actions .primary-button,.hero-actions .primary-button svg,.hero-actions .text-button,.hero-actions .text-button:before{transition:none}
- .hero-actions .primary-button:before{display:none}
+ .hero-actions .primary-button,.hero-actions .primary-button svg,.hero-actions .text-button{transition:none!important}
 }
