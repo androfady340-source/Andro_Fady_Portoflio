@@ -783,3 +783,30 @@
  .hero-actions .primary-button,.hero-actions .primary-button svg,.hero-actions .text-button,.hero-actions .text-button:before{transition:none}
  .hero-actions .primary-button:before{display:none}
 }
+
+
+/* Single project-section particle cube: no portals, cards, or extra scene elements */
+.particle-stage{
+ position:relative;
+ width:min(100%,1100px);
+ height:clamp(310px,38vw,450px);
+ margin:10px auto 8px;
+ overflow:hidden;
+ display:block;
+ isolation:isolate;
+ background:transparent;
+}
+.particle-canvas{
+ position:absolute;
+ inset:0;
+ display:block;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+}
+@media(max-width:650px){
+ .particle-stage{height:300px;width:100%;margin:0 auto 2px}
+}
+@media(prefers-reduced-motion:reduce){
+ .particle-stage{min-height:260px}
+}
