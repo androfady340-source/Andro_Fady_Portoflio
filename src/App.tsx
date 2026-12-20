@@ -29,116 +29,32 @@ stars:'https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&
 };
 const nav=['Home','About','Work','Capabilities','Contact'];
 function Loader({done}:{done:()=>void}) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [progress, setProgress] = useState(0);
   const doneRef = useRef(done);
   doneRef.current = done;
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
-    if (!canvas || !context) return;
-
-    let active = true;
-    let frame = 0;
-    let particles: Array<{ x: number; y: number; targetX: number; targetY: number; delay: number; alpha: number; size: number }> = [];
     const startedAt = performance.now();
-
-    const resizeCanvas = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(window.innerWidth * ratio);
-      canvas.height = Math.round(window.innerHeight * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    };
-
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-
-    const portrait = new Image();
-    portrait.onload = () => {
-      if (!active) return;
-
-      const source = document.createElement("canvas");
-      source.width = portrait.naturalWidth;
-      source.height = portrait.naturalHeight;
-      const sourceContext = source.getContext("2d", { willReadFrequently: true });
-      if (!sourceContext) return;
-
-      sourceContext.drawImage(portrait, 0, 0);
-      const pixels = sourceContext.getImageData(0, 0, source.width, source.height).data;
-      const scale = Math.min((window.innerWidth * 0.88) / source.width, (window.innerHeight * 0.72) / source.height, 3.6);
-      const offsetX = (window.innerWidth - source.width * scale) / 2;
-      const offsetY = window.innerHeight * 0.43 - (source.height * scale) / 2;
-      const step = 1;
-
-      for (let y = 0; y < source.height; y += step) {
-        for (let x = 0; x < source.width; x += step) {
-          const index = (y * source.width + x) * 4;
-          const sourceAlpha = pixels[index + 3] / 255;
-          if (sourceAlpha < 0.18) continue;
-
-          const luminance = (pixels[index] * 0.2126 + pixels[index + 1] * 0.7152 + pixels[index + 2] * 0.0722) / 255;
-          particles.push({
-            x: Math.random() * window.innerWidth,
-            y: Math.random() * window.innerHeight,
-            targetX: offsetX + x * scale,
-            targetY: offsetY + y * scale,
-            delay: Math.random() * 0.28,
-            alpha: sourceAlpha * (0.55 + luminance * 0.45),
-            size: window.innerWidth < 650 ? 1.45 : 1.65
-          });
-        }
-      }
-    };
-    portrait.onerror = () => console.error("Portrait particle image failed to load.");
-    portrait.src = "/andro-portrait.webp";
-
-    const animate = (now: number) => {
-      if (!active) return;
-      const elapsed = now - startedAt;
-      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-      const gatherProgress = Math.min(1, elapsed / 3600);
-      const dissolveProgress = Math.max(0, Math.min(1, (elapsed - 4300) / 1100));
-      const easedGather = 1 - Math.pow(1 - gatherProgress, 3);
-
-      for (const particle of particles) {
-        const localProgress = Math.max(0, Math.min(1, (gatherProgress - particle.delay) / (1 - particle.delay)));
-        const x = particle.x + (particle.targetX - particle.x) * easedGather;
-        const y = particle.y + (particle.targetY - particle.y) * easedGather;
-
-        context.globalAlpha = particle.alpha * localProgress * (1 - dissolveProgress);
-        context.fillStyle = "#ffffff";
-        context.fillRect(x, y, particle.size, particle.size * 1.7);
-      }
-
-      context.globalAlpha = 1;
-      frame = requestAnimationFrame(animate);
-    };
-
-    frame = requestAnimationFrame(animate);
-
     const progressTimer = window.setInterval(() => {
-      const nextProgress = Math.min(100, Math.round(((performance.now() - startedAt) / 3900) * 100));
-      setProgress(nextProgress);
-      if (nextProgress >= 100) window.clearInterval(progressTimer);
-    }, 32);
-
-    const finishTimer = window.setTimeout(() => doneRef.current(), 5500);
-
+      const next = Math.min(100, Math.round(((performance.now() - startedAt) / 3900) * 100));
+      setProgress(next);
+      if (next >= 100) window.clearInterval(progressTimer);
+    }, 30);
+    const finishTimer = window.setTimeout(() => doneRef.current(), 3900);
     return () => {
-      active = false;
-      cancelAnimationFrame(frame);
       window.clearInterval(progressTimer);
       window.clearTimeout(finishTimer);
-      window.removeEventListener("resize", resizeCanvas);
     };
   }, []);
 
   return (
-    <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
-      <canvas ref={canvasRef} className="loader-pixels" aria-hidden="true" />
+    <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}>
       <div className="loader-content">
+        <div className="loader-universe">
+          <div className="loader-ring ring-one" />
+          <div className="loader-ring ring-two" />
+          <span>AF</span>
+        </div>
         <div className="loader-name">ANDRO FADY</div>
         <div className="loader-track">
           <motion.div className="loader-fill" animate={{ width: progress + "%" }} transition={{ ease: "linear", duration: 0.08 }} />
