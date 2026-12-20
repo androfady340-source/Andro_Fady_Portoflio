@@ -50,10 +50,12 @@ function Loader({done}:{done:()=>void}) {
   return (
     <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}>
       <div className="loader-content">
-        <div className="loader-universe">
-          <div className="loader-ring ring-one" />
-          <div className="loader-ring ring-two" />
-          <span>AF</span>
+        <div className="loader-core" aria-hidden="true">
+          <div className="core-aura" />
+          <div className="core-orbit core-orbit-one" />
+          <div className="core-orbit core-orbit-two" />
+          <div className="core-orbit core-orbit-three" />
+          <div className="core-sphere"><span /></div>
         </div>
         <div className="loader-name">ANDRO FADY</div>
         <div className="loader-track">
