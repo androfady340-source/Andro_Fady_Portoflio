@@ -728,3 +728,58 @@
 @keyframes assembly-floor{0%,35%{opacity:0}48%,72%{opacity:1}100%{opacity:0}}
 @media(max-width:650px){.particle-stage{height:290px;margin:0 auto 4px}.particle-geometry{transform:scale(.82)}.particle-stage-glow{width:200px;height:200px}.particle-floor-line{bottom:11%;width:80%}}
 @media(prefers-reduced-motion:reduce){.particle-stage.is-assembling .particle-geometry>i{animation:none;opacity:.85;transform:none}.particle-stage.is-assembling .particle-core{animation:none;opacity:.8}.particle-stage.is-assembling .particle-stage-glow{animation:none;opacity:.65;transform:scale(1)}.particle-stage.is-assembling .particle-floor-line{animation:none;opacity:.6}}
+
+
+/* Hero CTA — concept 04: illuminated capsule with a moving orbital trace. */
+.hero-actions{gap:24px;align-items:center}
+.hero-actions .primary-button{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:58px;padding:0 8px 0 24px;gap:22px;
+  border:1px solid rgba(130,196,255,.82);border-radius:999px;
+  color:#eaf5ff;background:rgba(6,17,31,.78);
+  box-shadow:0 0 0 1px rgba(83,164,245,.12),0 0 24px rgba(42,137,230,.18),inset 0 0 18px rgba(81,158,232,.08);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease,border-color .45s ease,background .45s ease;
+}
+.hero-actions .primary-button:before{
+  content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;
+  background:linear-gradient(105deg,transparent 20%,rgba(116,194,255,.2) 48%,transparent 72%);
+  transform:translateX(-120%);transition:transform .8s ease;
+}
+.hero-actions .primary-button svg{
+  box-sizing:content-box;width:18px;height:18px;padding:12px;
+  border-radius:50%;color:#07111c;background:#e6f3ff;
+  box-shadow:0 0 18px rgba(148,204,255,.52);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease;
+}
+.hero-actions .primary-button:hover{
+  transform:translateY(-3px);border-color:#c0e5ff;background:rgba(8,27,48,.94);
+  box-shadow:0 0 28px rgba(65,157,245,.3),0 12px 35px rgba(0,0,0,.24),inset 0 0 22px rgba(81,158,232,.12);
+}
+.hero-actions .primary-button:hover:before{transform:translateX(120%)}
+.hero-actions .primary-button:hover svg{transform:translate(2px,-2px) rotate(8deg);box-shadow:0 0 25px rgba(148,204,255,.8)}
+.hero-actions .text-button{
+  position:relative;display:inline-flex;align-items:center;gap:12px;
+  min-height:48px;padding:0 2px;color:#b7cce0;
+  font-size:10px;letter-spacing:.13em;transition:color .3s ease,transform .3s ease;
+}
+.hero-actions .text-button:before{
+  content:"";width:6px;height:6px;border-radius:50%;background:#75c9ff;
+  box-shadow:0 0 12px #69baff;transition:transform .3s ease,box-shadow .3s ease;
+}
+.hero-actions .text-button:hover{color:#fff;transform:translateX(4px)}
+.hero-actions .text-button:hover:before{transform:scale(1.5);box-shadow:0 0 18px #69baff}
+@media(max-width:650px){
+ .hero-actions{gap:15px;flex-wrap:nowrap;margin-top:24px}
+ .hero-actions .primary-button{min-height:50px;padding:0 6px 0 17px;gap:12px;font-size:9px;white-space:nowrap}
+ .hero-actions .primary-button svg{width:15px;height:15px;padding:9px}
+ .hero-actions .text-button{min-height:46px;font-size:8px;gap:8px;white-space:nowrap}
+}
+@media(max-width:360px){
+ .hero-actions{gap:9px}
+ .hero-actions .primary-button{padding-left:13px;gap:8px;font-size:8px}
+ .hero-actions .text-button{font-size:7px;letter-spacing:.08em}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-actions .primary-button,.hero-actions .primary-button svg,.hero-actions .text-button,.hero-actions .text-button:before{transition:none}
+ .hero-actions .primary-button:before{display:none}
+}
