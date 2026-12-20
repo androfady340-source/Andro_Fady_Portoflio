@@ -54,7 +54,9 @@ function ParticleAssembly(){
   const ctx=canvas?.getContext('2d',{alpha:true});
   if(!stage||!canvas||!ctx)return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let raf=0,width=0,height=0,dpr=1,visible=false,startedAt=0;
+  let raf=0,width=0,height=0,dpr=1,visible=false,scrollProgress=0;
+  const clamp=(v:number)=>Math.max(0,Math.min(1,v));
+  const smooth=(a:number,b:number,v:number)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
   const resize=()=>{
    const rect=stage.getBoundingClientRect();
    width=rect.width;height=rect.height;dpr=Math.min(window.devicePixelRatio||1,2);
@@ -62,14 +64,18 @@ function ParticleAssembly(){
    canvas.style.width=width+'px';canvas.style.height=height+'px';
    ctx.setTransform(dpr,0,0,dpr,0,0);
   };
-  const clamp=(v:number)=>Math.max(0,Math.min(1,v));
-  const smooth=(a:number,b:number,v:number)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
+  const updateProgress=()=>{
+   const rect=stage.getBoundingClientRect();
+   const vh=window.innerHeight||800;
+   // The full assembly/dispersal is tied to the user's scroll through this scene.
+   scrollProgress=clamp((vh*.78-rect.top)/(rect.height+vh*.72));
+  };
   const draw=()=>{
-   const progress=reduced ? 0.55 : clamp((performance.now()-startedAt)/8000);
-   const assemble=smooth(.06,.43,progress);
+   const progress=reduced?.55:scrollProgress;
+   const assemble=smooth(.08,.43,progress);
    const disperse=smooth(.68,.98,progress);
    const integrity=assemble*(1-disperse);
-   const time=performance.now()*.00022;
+   const time=performance.now()*.00016;
    ctx.clearRect(0,0,width,height);
    const scale=Math.min(width/390,height/300,1.25);
    const cx=width*.5,cy=height*.48,cos=Math.cos(time),sin=Math.sin(time);
@@ -79,12 +85,12 @@ function ParticleAssembly(){
     const scatterAngle=p.seed*Math.PI*2,scatterRadius=70+(1-p.seed)*150;
     const sx=Math.cos(scatterAngle)*scatterRadius+Math.sin(i*1.7)*30;
     const sy=Math.sin(scatterAngle)*scatterRadius*.72+Math.cos(i*.91)*28;
-    const driftX=Math.cos(scatterAngle+time*2.2)*(22+80*p.seed);
-    const driftY=Math.sin(scatterAngle+time*1.8)*(16+65*p.seed);
+    const driftX=Math.cos(scatterAngle+time*1.25)*(22+80*p.seed);
+    const driftY=Math.sin(scatterAngle+time*1.05)*(16+65*p.seed);
     const x=cx+(sx*(1-assemble)+isoX*assemble+driftX*disperse)*scale;
     const y=cy+(sy*(1-assemble)+isoY*assemble+driftY*disperse)*scale;
-    const pulse=.72+.28*Math.sin(time*7+i*.13);
-    return {x,y,r:p.size*scale*(.65+assemble*.55),alpha:(.12+integrity*.82)*pulse,depth:(rx+rz)*.002};
+    const pulse=.78+.22*Math.sin(time*5+i*.13);
+    return {x,y,r:p.size*scale*(.65+assemble*.55),alpha:(.18+integrity*.78)*pulse,depth:(rx+rz)*.002};
    }).sort((a,b)=>a.depth-b.depth);
    const glow=ctx.createRadialGradient(cx,cy,4,cx,cy,Math.min(width,height)*.43);
    glow.addColorStop(0,'rgba(80,145,205,'+(integrity*.19)+')');
@@ -107,12 +113,23 @@ function ParticleAssembly(){
    ctx.globalAlpha=1;
    if(!reduced&&visible)raf=requestAnimationFrame(draw);
   };
-  resize();
-  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){startedAt=performance.now();draw()}else{cancelAnimationFrame(raf)}},{threshold:.2,rootMargin:'0px 0px 0px 0px'});
-  observer.observe(stage);
-  const onResize=()=>{resize();if(reduced&&visible)draw()};
+  const onScroll=()=>{
+   updateProgress();
+   if(visible&&!raf)raf=requestAnimationFrame(draw);
+  };
+  const observer=new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   if(visible){updateProgress();if(!reduced&&!raf)raf=requestAnimationFrame(draw);else draw()}
+   else{cancelAnimationFrame(raf);raf=0}
+  },{threshold:0,rootMargin:'80px 0px 80px 0px'});
+  resize();updateProgress();observer.observe(stage);
+  window.addEventListener('scroll',onScroll,{passive:true});
+  const onResize=()=>{resize();updateProgress();if(visible){if(reduced)draw();else if(!raf)raf=requestAnimationFrame(draw)}};
   window.addEventListener('resize',onResize);
-  return()=>{cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener('resize',onResize)};
+  return()=>{
+   cancelAnimationFrame(raf);observer.disconnect();
+   window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);
+  };
  },[]);
  return <div ref={stageRef} className="particle-stage" aria-hidden="true"><canvas ref={canvasRef} className="particle-canvas"/></div>;
 }
