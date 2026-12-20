@@ -989,8 +989,8 @@
 }
 .assembly-cube{
   width:270px;height:250px;
-  opacity:calc(1 - clamp(0,(var(--journey-phase) - .17)*5,1));
-  transform:translateY(calc((var(--journey-phase) - .12)*-46px)) rotateX(-18deg) rotateY(calc(22deg + var(--journey-phase)*32deg)) scale(calc(1 - clamp(0,var(--journey-phase)*.9, .72)));
+  opacity:var(--cube-opacity,1);
+  transform:translateY(var(--cube-y,0px)) rotateX(-18deg) rotateY(var(--cube-rotate,22deg)) scale(var(--cube-scale,1));
   transform-style:preserve-3d;
   animation:none;
   filter:drop-shadow(0 0 24px rgba(116,185,241,.58));
@@ -999,7 +999,7 @@
 .assembly-cube i{
   width:var(--size);height:var(--size);
   margin:calc(var(--size)/-2);
-  opacity:calc(1 - clamp(0,(var(--journey-phase) - .12)*5,1));
+  opacity:var(--cube-opacity,1);
   transform:translate3d(0,0,var(--z));
   animation:none;
   box-shadow:0 0 8px 2px rgba(152,211,255,.9),0 0 22px rgba(83,151,222,.7);
@@ -1011,8 +1011,8 @@
 .portal-rig{
   width:min(78vw,900px);
   aspect-ratio:1.72;
-  opacity:clamp(0,(var(--journey-phase) - .12)*4.2,1);
-  transform:perspective(1000px) rotateX(calc(12deg - clamp(0,(var(--journey-phase) - .2)*18deg,12deg))) scale(calc(.78 + clamp(0,(var(--journey-phase) - .12)*.9,.22)));
+  opacity:var(--portal-opacity,0);
+  transform:perspective(1000px) rotateX(var(--portal-tilt,12deg)) scale(var(--portal-scale,.78));
   animation:none;
   transition:opacity .14s linear,transform .14s linear;
   filter:drop-shadow(0 32px 54px rgba(0,0,0,.65));
@@ -1048,11 +1048,11 @@
   animation:none;
   opacity:1;
   transition:clip-path .5s cubic-bezier(.2,.75,.2,1);
-  clip-path:inset(calc(43% - clamp(0,(var(--journey-phase) - .38)*115%,43%)) calc(43% - clamp(0,(var(--journey-phase) - .38)*115%,43%)) round 50%);
+  clip-path:inset(var(--aperture-inset,43%) var(--aperture-inset,43%) round 50%);
   background:#050a12;
   box-shadow:0 0 55px rgba(84,161,220,.3);
 }
-.portal-preview{width:100%;height:100%;opacity:clamp(0,(var(--journey-phase) - .54)*5,1);transition:opacity .25s linear;overflow:hidden;background:#07101a}
+.portal-preview{width:100%;height:100%;opacity:var(--preview-opacity,0);transition:opacity .25s linear;overflow:hidden;background:#07101a}
 .portal-preview iframe,.portal-preview img{display:block;width:100%;height:100%;border:0;object-fit:cover;object-position:top center;background:#07101a}
 .portal-preview iframe{width:100%;height:100%;transform:none}
 .portal-light{top:16%;height:68%;width:5px;box-shadow:0 0 10px 3px #b9e1ff,0 0 30px 9px rgba(115,190,246,.7)}
