@@ -36,11 +36,11 @@ function Loader({done}:{done:()=>void}) {
   useEffect(() => {
     const startedAt = performance.now();
     const progressTimer = window.setInterval(() => {
-      const next = Math.min(100, Math.round(((performance.now() - startedAt) / 5200) * 100));
+      const next = Math.min(100, Math.round(((performance.now() - startedAt) / 3000) * 100));
       setProgress(next);
       if (next >= 100) window.clearInterval(progressTimer);
     }, 30);
-    const finishTimer = window.setTimeout(() => doneRef.current(), 5200);
+    const finishTimer = window.setTimeout(() => doneRef.current(), 3000);
     return () => {
       window.clearInterval(progressTimer);
       window.clearTimeout(finishTimer);
@@ -48,7 +48,7 @@ function Loader({done}:{done:()=>void}) {
   }, []);
 
   return (
-    <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}>
+    <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
       <div className="loader-content">
         <div className="loader-core" aria-hidden="true">
           <div className="core-aura" />
@@ -56,7 +56,7 @@ function Loader({done}:{done:()=>void}) {
           <div className="core-orbit core-orbit-two" />
           <div className="core-orbit core-orbit-three" />
           <div className="core-sphere"><span /></div>
-          <div className="core-particles">{Array.from({length:72},(_,i)=>{const angle=(i/72)*Math.PI*2;const radius=75+(i%6)*13;return <i key={i} style={{"--dx":`${Math.cos(angle)*radius}px`,"--dy":`${Math.sin(angle)*radius}px`,"--delay":`${(i%9)*0.018}s`} as React.CSSProperties}/>})}</div>
+          <div className="core-particles">{Array.from({length:28},(_,i)=>{const angle=(i/28)*Math.PI*2;const radius=64+(i%4)*12;return <i key={i} style={{"--dx":`${Math.cos(angle)*radius}px`,"--dy":`${Math.sin(angle)*radius}px`,"--delay":`${(i%9)*0.018}s`} as React.CSSProperties}/>})}</div>
         </div>
         <div className="loader-name">ANDRO FADY</div>
         <div className="loader-track">
