@@ -54,7 +54,7 @@ function ParticleAssembly(){
   const ctx=canvas?.getContext('2d',{alpha:true});
   if(!stage||!canvas||!ctx)return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let raf=0,width=0,height=0,dpr=1,visible=false;
+  let raf=0,width=0,height=0,dpr=1,visible=false,startedAt=0;
   const resize=()=>{
    const rect=stage.getBoundingClientRect();
    width=rect.width;height=rect.height;dpr=Math.min(window.devicePixelRatio||1,2);
@@ -66,8 +66,7 @@ function ParticleAssembly(){
   const smooth=(a:number,b:number,v:number)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
   const draw=()=>{
    const rect=stage.getBoundingClientRect();
-   const travel=Math.max(1,window.innerHeight+rect.height);
-   const progress=clamp((window.innerHeight-rect.top)/travel);
+   const progress=clamp((performance.now()-startedAt)/8000);
    const assemble=smooth(.06,.43,progress);
    const disperse=smooth(.68,.98,progress);
    const integrity=assemble*(1-disperse);
@@ -110,13 +109,11 @@ function ParticleAssembly(){
    if(!reduced&&visible)raf=requestAnimationFrame(draw);
   };
   resize();
-  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){draw()}else{cancelAnimationFrame(raf)}},{rootMargin:'120px 0px 120px 0px'});
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){startedAt=performance.now();draw()}else{cancelAnimationFrame(raf)}},{threshold:.2,rootMargin:'0px 0px 0px 0px'});
   observer.observe(stage);
   const onResize=()=>{resize();if(reduced&&visible)draw()};
-  const onScroll=()=>{if(reduced&&visible)draw()};
   window.addEventListener('resize',onResize);
-  window.addEventListener('scroll',onScroll,{passive:true});
-  return()=>{cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener('resize',onResize);window.removeEventListener('scroll',onScroll)};
+  return()=>{cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener('resize',onResize)};
  },[]);
  return <div ref={stageRef} className="particle-stage" aria-hidden="true"><canvas ref={canvasRef} className="particle-canvas"/></div>;
 }
