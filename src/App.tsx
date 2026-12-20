@@ -34,10 +34,18 @@ const assemblyParticles = particleEdges.flatMap(([a,b],edge)=>Array.from({length
 function ParticleAssembly(){
  const stageRef=useRef<HTMLDivElement|null>(null);
  const [started,setStarted]=useState(false);
- useEffect(()=>{const node=stageRef.current;if(!node)return;const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setStarted(true);observer.disconnect();}},{threshold:.3});observer.observe(node);return ()=>observer.disconnect();},[]);
+ useEffect(()=>{
+  const node=stageRef.current;
+  if(!node)return;
+  const observer=new IntersectionObserver(([entry])=>{
+   if(entry.isIntersecting){setStarted(true);observer.disconnect();}
+  },{threshold:.25,rootMargin:"-28% 0px -28% 0px"});
+  observer.observe(node);
+  return ()=>observer.disconnect();
+ },[]);
  return <div ref={stageRef} className={`particle-stage ${started?'is-assembling':''}`} aria-hidden="true">
   <div className="particle-stage-glow"/><div className="particle-geometry">
-   {assemblyParticles.map(p=><i key={p.id} style={{left:`calc(50% + ${p.x}px)`,top:`calc(50% + ${p.y}px)`,'--sx':`${((p.id*37)%190)-95}px`,'--sy':`${((p.id*61)%150)-75}px`,'--ex':`${((p.id*43)%210)-105}px`,'--ey':`${((p.id*29)%170)-85}px`,'--delay':`${(p.id%9)*.025}s`,'--size':`${p.id%7===0?3.5:p.id%3===0?2.8:2}px`} as any}/>)}
+   {assemblyParticles.map(p=><i key={p.id} style={{left:`calc(50% + ${p.x}px)`,top:`calc(50% + ${p.y}px)`,'--sx':`${((p.id*37)%230)-115}px`,'--sy':`${((p.id*61)%190)-95}px`,'--ex':`${((p.id*43)%260)-130}px`,'--ey':`${((p.id*29)%210)-105}px`,'--delay':`${(p.id%9)*.035}s`,'--size':`${p.id%7===0?5:p.id%3===0?4:3}px`} as any}/>)}
    <span className="particle-core"/></div><div className="particle-floor-line"/>
  </div>;
 }
