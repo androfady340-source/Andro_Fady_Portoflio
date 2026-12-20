@@ -36,11 +36,11 @@ function Loader({done}:{done:()=>void}) {
   useEffect(() => {
     const startedAt = performance.now();
     const progressTimer = window.setInterval(() => {
-      const next = Math.min(100, Math.round(((performance.now() - startedAt) / 3600) * 100));
+      const next = Math.min(100, Math.round(((performance.now() - startedAt) / 4000) * 100));
       setProgress(next);
       if (next >= 100) window.clearInterval(progressTimer);
     }, 30);
-    const finishTimer = window.setTimeout(() => doneRef.current(), 3600);
+    const finishTimer = window.setTimeout(() => doneRef.current(), 4000);
     return () => {
       window.clearInterval(progressTimer);
       window.clearTimeout(finishTimer);
