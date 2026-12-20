@@ -28,26 +28,95 @@ earth:'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&
 stars:'https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=2200&q=85'
 };
 const nav=['Home','About','Work','Capabilities','Contact'];
-const particleVertices = [[0,-76],[66,-38],[66,38],[0,76],[-66,38],[-66,-38],[24,-58],[90,-20],[90,56],[24,94],[-42,56],[-42,-20]];
-const particleEdges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[6,7],[7,8],[8,9],[9,10],[10,11],[11,6],[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
-const assemblyParticles = particleEdges.flatMap(([a,b],edge)=>Array.from({length:3},(_,step)=>{const t=(step+1)/4,va=particleVertices[a],vb=particleVertices[b];return {x:va[0]+(vb[0]-va[0])*t,y:va[1]+(vb[1]-va[1])*t,id:edge*3+step};}));
+type CubeParticle={x:number;y:number;z:number;size:number;seed:number};
+function makeCubeParticles(count:number):CubeParticle[]{
+ const result:CubeParticle[]=[];
+ for(let i=0;i<count;i++){
+  const face=i%6,u=((i*73)%997)/997,v=((i*191+37)%991)/991;
+  const spread=142,a=(u-.5)*spread,b=(v-.5)*spread;
+  let x=0,y=0,z=0;
+  if(face===0){x=a;y=b;z=spread/2}
+  if(face===1){x=a;y=b;z=-spread/2}
+  if(face===2){x=spread/2;y=a;z=b}
+  if(face===3){x=-spread/2;y=a;z=b}
+  if(face===4){x=a;y=spread/2;z=b}
+  if(face===5){x=a;y=-spread/2;z=b}
+  result.push({x,y,z,size:1.1+((i*17)%10)/10,seed:((i*131)%1009)/1009});
+ }
+ return result;
+}
+const cubeParticles=makeCubeParticles(720);
 function ParticleAssembly(){
  const stageRef=useRef<HTMLDivElement|null>(null);
- const [started,setStarted]=useState(false);
+ const canvasRef=useRef<HTMLCanvasElement|null>(null);
  useEffect(()=>{
-  const node=stageRef.current;
-  if(!node)return;
-  const observer=new IntersectionObserver(([entry])=>{
-   if(entry.isIntersecting){setStarted(true);observer.disconnect();}
-  },{threshold:.25,rootMargin:"-28% 0px -28% 0px"});
-  observer.observe(node);
-  return ()=>observer.disconnect();
+  const stage=stageRef.current,canvas=canvasRef.current;
+  const ctx=canvas?.getContext('2d',{alpha:true});
+  if(!stage||!canvas||!ctx)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf=0,width=0,height=0,dpr=1,scrollY=window.scrollY;
+  const resize=()=>{
+   const rect=stage.getBoundingClientRect();
+   width=rect.width;height=rect.height;dpr=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+   canvas.style.width=width+'px';canvas.style.height=height+'px';
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+  };
+  const clamp=(v:number)=>Math.max(0,Math.min(1,v));
+  const smooth=(a:number,b:number,v:number)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
+  const draw=()=>{
+   const rect=stage.getBoundingClientRect();
+   const travel=Math.max(1,window.innerHeight+rect.height);
+   const progress=clamp((window.innerHeight-rect.top)/travel);
+   const assemble=smooth(.06,.43,progress);
+   const disperse=smooth(.68,.98,progress);
+   const integrity=assemble*(1-disperse);
+   const time=performance.now()*.00022;
+   ctx.clearRect(0,0,width,height);
+   const scale=Math.min(width/390,height/300,1.25);
+   const cx=width*.5,cy=height*.48,cos=Math.cos(time),sin=Math.sin(time);
+   const projected=cubeParticles.map((p,i)=>{
+    const rx=p.x*cos-p.z*sin,rz=p.x*sin+p.z*cos;
+    const isoX=(rx-rz)*.72,isoY=(rx+rz)*.34-p.y*.88;
+    const scatterAngle=p.seed*Math.PI*2,scatterRadius=70+(1-p.seed)*150;
+    const sx=Math.cos(scatterAngle)*scatterRadius+Math.sin(i*1.7)*30;
+    const sy=Math.sin(scatterAngle)*scatterRadius*.72+Math.cos(i*.91)*28;
+    const driftX=Math.cos(scatterAngle+time*2.2)*(22+80*p.seed);
+    const driftY=Math.sin(scatterAngle+time*1.8)*(16+65*p.seed);
+    const x=cx+(sx*(1-assemble)+isoX*assemble+driftX*disperse)*scale;
+    const y=cy+(sy*(1-assemble)+isoY*assemble+driftY*disperse)*scale;
+    const pulse=.72+.28*Math.sin(time*7+i*.13);
+    return {x,y,r:p.size*scale*(.65+assemble*.55),alpha:(.12+integrity*.82)*pulse,depth:(rx+rz)*.002};
+   }).sort((a,b)=>a.depth-b.depth);
+   const glow=ctx.createRadialGradient(cx,cy,4,cx,cy,Math.min(width,height)*.43);
+   glow.addColorStop(0,'rgba(80,145,205,'+(integrity*.19)+')');
+   glow.addColorStop(.55,'rgba(45,91,151,'+(integrity*.08)+')');
+   glow.addColorStop(1,'rgba(4,9,18,0)');
+   ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+   for(const p of projected){
+    ctx.globalAlpha=p.alpha;ctx.fillStyle=p.depth>.08?'#d8efff':'#8dbce6';
+    ctx.shadowColor='#76baff';ctx.shadowBlur=assemble>.25?7:3;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   }
+   ctx.shadowBlur=0;ctx.globalAlpha=1;
+   if(integrity>.35){
+    ctx.strokeStyle='rgba(142,196,239,'+(integrity*.18)+')';ctx.lineWidth=.7;
+    const corners=[[-71,-71,-71],[71,-71,-71],[71,71,-71],[-71,71,-71],[-71,-71,71],[71,-71,71],[71,71,71],[-71,71,71]];
+    const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    const points=corners.map(([x,y,z])=>{const rx=x*cos-z*sin,rz=x*sin+z*cos;return [cx+(rx-rz)*.72*scale,cy+((rx+rz)*.34-y*.88)*scale]});
+    ctx.beginPath();for(const [a,b] of edges){ctx.moveTo(points[a][0],points[a][1]);ctx.lineTo(points[b][0],points[b][1]);}ctx.stroke();
+   }
+   ctx.globalAlpha=1;
+   if(!reduced)raf=requestAnimationFrame(draw);
+  };
+  resize();draw();
+  const onResize=()=>{resize();if(reduced)draw()};
+  const onScroll=()=>{scrollY=window.scrollY;if(reduced)draw()};
+  window.addEventListener('resize',onResize);
+  window.addEventListener('scroll',onScroll,{passive:true});
+  return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',onResize);window.removeEventListener('scroll',onScroll)};
  },[]);
- return <div ref={stageRef} className={`particle-stage ${started?'is-assembling':''}`} aria-hidden="true">
-  <div className="particle-stage-glow"/><div className="particle-geometry">
-   {assemblyParticles.map(p=><i key={p.id} style={{left:`calc(50% + ${p.x}px)`,top:`calc(50% + ${p.y}px)`,'--sx':`${((p.id*37)%230)-115}px`,'--sy':`${((p.id*61)%190)-95}px`,'--ex':`${((p.id*43)%260)-130}px`,'--ey':`${((p.id*29)%210)-105}px`,'--delay':`${(p.id%9)*.035}s`,'--size':`${p.id%7===0?5:p.id%3===0?4:3}px`} as any}/>)}
-   <span className="particle-core"/></div><div className="particle-floor-line"/>
- </div>;
+ return <div ref={stageRef} className="particle-stage" aria-hidden="true"><canvas ref={canvasRef} className="particle-canvas"/></div>;
 }
 function Loader({done}:{done:()=>void}) {
   const [progress, setProgress] = useState(0);
