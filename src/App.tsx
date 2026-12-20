@@ -28,7 +28,132 @@ earth:'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&
 stars:'https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=2200&q=85'
 };
 const nav=['Home','About','Work','Capabilities','Contact'];
-function Loader({done}:{done:()=>void}){const canvasRef=useRef<HTMLCanvasElement>(null);const[progress,setProgress]=useState(0);useEffect(()=>{const began=performance.now();let alive=true,raf=0;let particles:{x:number;y:number;tx:number;ty:number;delay:number;size:number}[]=[];const canvas=canvasRef.current;const ctx=canvas?.getContext('2d');if(!canvas||!ctx)return;const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(window.innerWidth*dpr);canvas.height=Math.round(window.innerHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};resize();const img=new Image();img.onload=()=>{if(!alive)return;const off=document.createElement('canvas');off.width=img.naturalWidth;off.height=img.naturalHeight;const oc=off.getContext('2d');if(!oc)return;oc.drawImage(img,0,0);const data=oc.getImageData(0,0,off.width,off.height).data;const sx=Math.round(off.width*.17),sy=0,sw=Math.round(off.width*.66),sh=Math.round(off.height*.88);const scale=Math.min(window.innerWidth*.72/sw,window.innerHeight*.48/sh,3.2);const left=window.innerWidth/2-sw*scale/2,top=window.innerHeight*.40-sh*scale/2;for(let y=sy;y<sy+sh;y+=1){for(let x=sx;x<sx+sw;x+=1){const i=(y*off.width+x)*4,R=data[i],G=data[i+1],B=data[i+2],A=data[i+3];if(A<35)continue;const max=Math.max(R,G,B),min=Math.min(R,G,B),sat=max?((max-min)/max):0;const skin=R>G&&G>B&&R-G<105&&R>65;const dark=max<105;const neutral=sat<.38;if(!skin&&!dark&&!neutral)continue;particles.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,tx:left+(x-sx)*scale,ty:top+(y-sy)*scale,delay:Math.random()*.42,size:.9+Math.random()*.7})}}};img.src='/andro-loader.jpg';let last=0;const draw=(now:number)=>{if(!alive)return;const t=now-began;ctx.clearRect(0,0,window.innerWidth,window.innerHeight);for(const p of particles){const gather=Math.max(0,Math.min(1,(t/3300-p.delay)/(1-p.delay)));const eased=1-Math.pow(1-gather,3);const scatter=Math.max(0,Math.min(1,(t-3900)/950));const x=p.x+(p.tx-p.x)*eased+Math.sin((p.tx+p.ty)*.035)*32*scatter;const y=p.y+(p.ty-p.y)*eased+Math.cos((p.tx-p.ty)*.03)*32*scatter;ctx.globalAlpha=Math.min(1,gather*2.5)*(1-scatter);ctx.fillStyle='#f5f8fc';ctx.fillRect(x,y,p.size*1.35,p.size*1.8)}ctx.globalAlpha=1;if(t<4900)raf=requestAnimationFrame(draw)};raf=requestAnimationFrame(draw);const progressTimer=window.setInterval(()=>{const value=Math.min(100,Math.round((performance.now()-began)/3900*100));setProgress(value);if(value>=100)window.clearInterval(progressTimer)},30);const finish=window.setTimeout(done,3900);window.addEventListener('resize',resize);return()=>{alive=false;cancelAnimationFrame(raf);clearInterval(progressTimer);clearTimeout(finish);window.removeEventListener('resize',resize)}},[done]);return <motion.div className="loader" exit={{opacity:0}} transition={{duration:1,ease:[.22,1,.36,1]}}><canvas ref={canvasRef} className="loader-pixels" aria-hidden="true"/><div className="loader-content"><div className="loader-universe"><div className="loader-ring ring-one"/><div className="loader-ring ring-two"/><span>AF</span></div><div className="loader-name">ANDRO FADY</div><div className="loader-track"><motion.div className="loader-fill" animate={{width:progress+'%'}} transition={{ease:'linear',duration:.08}}/></div><div className="loader-meta"><span>ENTERING THE DIGITAL UNIVERSE</span><span>{String(progress).padStart(2,'0')}%</span></div></div></motion.div>}
+function Loader({done}:{done:()=>void}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+
+    let active = true;
+    let frame = 0;
+    let particles: Array<{ x: number; y: number; targetX: number; targetY: number; delay: number; alpha: number; size: number }> = [];
+    const startedAt = performance.now();
+
+    const resizeCanvas = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(window.innerWidth * ratio);
+      canvas.height = Math.round(window.innerHeight * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const portrait = new Image();
+    portrait.onload = () => {
+      if (!active) return;
+
+      const source = document.createElement("canvas");
+      source.width = portrait.naturalWidth;
+      source.height = portrait.naturalHeight;
+      const sourceContext = source.getContext("2d", { willReadFrequently: true });
+      if (!sourceContext) return;
+
+      sourceContext.drawImage(portrait, 0, 0);
+      const pixels = sourceContext.getImageData(0, 0, source.width, source.height).data;
+      const scale = Math.min((window.innerWidth * 0.66) / source.width, (window.innerHeight * 0.55) / source.height, 2.8);
+      const offsetX = (window.innerWidth - source.width * scale) / 2;
+      const offsetY = window.innerHeight * 0.39 - (source.height * scale) / 2;
+      const step = window.innerWidth < 650 ? 5 : 4;
+
+      for (let y = 0; y < source.height; y += step) {
+        for (let x = 0; x < source.width; x += step) {
+          const index = (y * source.width + x) * 4;
+          const sourceAlpha = pixels[index + 3] / 255;
+          if (sourceAlpha < 0.18) continue;
+
+          const luminance = (pixels[index] * 0.2126 + pixels[index + 1] * 0.7152 + pixels[index + 2] * 0.0722) / 255;
+          particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            targetX: offsetX + x * scale,
+            targetY: offsetY + y * scale,
+            delay: Math.random() * 0.28,
+            alpha: sourceAlpha * (0.38 + luminance * 0.62),
+            size: window.innerWidth < 650 ? 1.35 : 1.65
+          });
+        }
+      }
+    };
+    portrait.onerror = () => console.error("Portrait particle image failed to load.");
+    portrait.src = "/andro-portrait.webp";
+
+    const animate = (now: number) => {
+      if (!active) return;
+      const elapsed = now - startedAt;
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      const gatherProgress = Math.min(1, elapsed / 3600);
+      const dissolveProgress = Math.max(0, Math.min(1, (elapsed - 4300) / 1100));
+      const easedGather = 1 - Math.pow(1 - gatherProgress, 3);
+
+      for (const particle of particles) {
+        const localProgress = Math.max(0, Math.min(1, (gatherProgress - particle.delay) / (1 - particle.delay)));
+        const x = particle.x + (particle.targetX - particle.x) * easedGather;
+        const y = particle.y + (particle.targetY - particle.y) * easedGather;
+
+        context.globalAlpha = particle.alpha * localProgress * (1 - dissolveProgress);
+        context.fillStyle = "#ffffff";
+        context.fillRect(x, y, particle.size, particle.size * 1.7);
+      }
+
+      context.globalAlpha = 1;
+      frame = requestAnimationFrame(animate);
+    };
+
+    frame = requestAnimationFrame(animate);
+
+    const progressTimer = window.setInterval(() => {
+      const nextProgress = Math.min(100, Math.round(((performance.now() - startedAt) / 3900) * 100));
+      setProgress(nextProgress);
+      if (nextProgress >= 100) window.clearInterval(progressTimer);
+    }, 32);
+
+    const finishTimer = window.setTimeout(done, 5500);
+
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+      window.clearInterval(progressTimer);
+      window.clearTimeout(finishTimer);
+      window.removeEventListener("resize", resizeCanvas);
+    };
+  }, [done]);
+
+  return (
+    <motion.div className="loader" exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+      <canvas ref={canvasRef} className="loader-pixels" aria-hidden="true" />
+      <div className="loader-content">
+        <div className="loader-universe">
+          <div className="loader-ring ring-one" />
+          <div className="loader-ring ring-two" />
+          <span>AF</span>
+        </div>
+        <div className="loader-name">ANDRO FADY</div>
+        <div className="loader-track">
+          <motion.div className="loader-fill" animate={{ width: progress + "%" }} transition={{ ease: "linear", duration: 0.08 }} />
+        </div>
+        <div className="loader-meta">
+          <span>ENTERING THE DIGITAL UNIVERSE</span>
+          <span>{String(progress).padStart(2, "0")}%</span>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 function Reveal({children,className='',delay=0}:{children:React.ReactNode,className?:string,delay?:number}){const reduced=useReducedMotion();return <motion.div className={className} initial={reduced?false:{opacity:0,y:42,filter:'blur(8px)'}} whileInView={{opacity:1,y:0,filter:'blur(0px)'}} viewport={{once:true,amount:.16}} transition={{duration:reduced?0:.85,delay,ease:[.22,1,.36,1]}}>{children}</motion.div>}
 function SpaceBackdrop(){return <div className="space-backdrop" aria-hidden="true"><div className="space-image"/><div className="space-vignette"/><div className="star-dust"/></div>}
 export default function App(){const[loaded,setLoaded]=useState(false),[active,setActive]=useState('Home'),[menu,setMenu]=useState(false),[contactOpen,setContactOpen]=useState(false);const reduced=useReducedMotion();const go=(id:string)=>{document.getElementById(id.toLowerCase())?.scrollIntoView({behavior:reduced||window.matchMedia('(max-width: 650px)').matches?'auto':'smooth'});setActive(id);setMenu(false)};useEffect(()=>{const els=nav.map(n=>document.getElementById(n.toLowerCase())).filter(Boolean) as HTMLElement[];const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(nav.find(n=>n.toLowerCase()===e.target.id)||'Home')}),{rootMargin:'-35% 0px -55% 0px'});els.forEach(e=>ob.observe(e));return()=>ob.disconnect()},[loaded]);return <main className={loaded?'site-ready':'site-loading'}><AnimatePresence>{!loaded&&<Loader done={()=>setLoaded(true)}/>}</AnimatePresence><SpaceBackdrop/><header className="topbar"><button className="wordmark" onClick={()=>go('Home')}>AF<span>®</span></button><nav className={menu?'nav-links open':'nav-links'}>{nav.map(n=><button key={n} className={active===n?'nav-link active':'nav-link'} onClick={()=>go(n)}>{n}</button>)}</nav><button className="nav-cta" onClick={()=>go('Contact')}>LET'S TALK <ArrowUpRight size={14}/></button><button className="menu-toggle" aria-label="Toggle navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></header>
