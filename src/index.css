@@ -684,3 +684,11 @@
  .core-sphere,.core-aura,.core-orbit,.core-particles i{animation:none!important}
  .core-sphere{opacity:1}
 }
+
+
+/* Subtle floating particles across the opening viewport */
+.ambient-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.72;mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%)}
+.ambient-particles i{position:absolute;display:block;border-radius:50%;background:#c9e8ff;opacity:0;box-shadow:0 0 7px 1px rgba(125,190,240,.55);animation:ambient-float var(--duration) ease-in-out var(--delay) infinite alternate}
+@keyframes ambient-float{0%{transform:translate3d(0,0,0) scale(.65);opacity:.12}35%{opacity:.7}100%{transform:translate3d(var(--dx),var(--dy),0) scale(1.15);opacity:.25}}
+@media(max-width:650px){.ambient-particles{opacity:.48}.ambient-particles i{box-shadow:0 0 5px rgba(125,190,240,.45)}}
+@media(prefers-reduced-motion:reduce){.ambient-particles i{animation:none!important;opacity:.3}}
