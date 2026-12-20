@@ -864,3 +864,15 @@
     transform:translateX(-50%)!important;
   }
 }
+
+
+/* Keep the mobile top bar centered while its reveal animation runs. */
+@media(max-width:650px){
+  .site-ready>.topbar{
+    animation-name:mobile-topbar-reveal!important;
+  }
+}
+@keyframes mobile-topbar-reveal{
+  from{opacity:0;visibility:hidden;filter:blur(7px);transform:translate(-50%,14px)}
+  to{opacity:1;visibility:visible;filter:blur(0);transform:translate(-50%,0)}
+}
