@@ -625,3 +625,8 @@
 .standout-list>div:nth-child(even) .standout-item>div{grid-column:1;grid-row:1}
 .standout-list>div:nth-child(even) .standout-item:after{right:auto;left:8%}
 @media(max-width:650px){.standout-block{margin-top:42px;padding-top:20px}.standout-heading{margin-bottom:10px}.standout-heading>span{font-size:9px}.standout-item{grid-template-columns:48px minmax(0,1fr);gap:12px;min-height:82px;padding:13px 2%}.standout-number{font-size:34px}.standout-item small{font-size:7px;letter-spacing:.1em}.standout-item h3{font-size:clamp(17px,5vw,22px);margin-top:7px}.standout-list>div:nth-child(even) .standout-item{grid-template-columns:minmax(0,1fr) 48px}.standout-item:after{width:110px;height:65px;right:3%}.standout-list>div:nth-child(even) .standout-item:after{left:3%}}
+
+
+/* Pixel portrait intro loader */
+.loader{background:#03060b!important;overflow:hidden;isolation:isolate}
+.loader-pixels{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
