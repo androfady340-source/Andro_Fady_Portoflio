@@ -252,7 +252,7 @@ function ProjectDeck({reduced}:{reduced:boolean}){
  const pointerStart=useRef<{id:number; x:number; y:number}|null>(null);
  const [dragX,setDragX]=useState(0);
  const handlePointerDown=(event:React.PointerEvent<HTMLDivElement>)=>{
-  if(event.pointerType==="mouse"&&event.button!==0)return;
+  if(event.pointerType==="mouse")return;
   if(dismissDirection)return;
   pointerStart.current={id:event.pointerId,x:event.clientX,y:event.clientY};
   didDrag.current=false;
@@ -260,14 +260,14 @@ function ProjectDeck({reduced}:{reduced:boolean}){
  };
  const handlePointerMove=(event:React.PointerEvent<HTMLDivElement>)=>{
   const start=pointerStart.current;
-  if(!start||start.id!==event.pointerId)return;
+  if(!start||start.id===-1||start.id!==event.pointerId)return;
   const dx=event.clientX-start.x;
   if(Math.abs(dx)>5) didDrag.current=true;
   if(didDrag.current)setDragX(dx);
  };
  const handlePointerUp=(event:React.PointerEvent<HTMLDivElement>)=>{
   const start=pointerStart.current;
-  if(!start||start.id!==event.pointerId)return;
+  if(!start||start.id===-1||start.id!==event.pointerId)return;
   const dx=event.clientX-start.x;
   pointerStart.current=null;
   if(Math.abs(dx)>=65){
@@ -285,6 +285,40 @@ function ProjectDeck({reduced}:{reduced:boolean}){
   setDragX(0);
   didDrag.current=false;
  };
+ const handleMouseDown=(event:React.MouseEvent<HTMLDivElement>)=>{
+  if(event.button!==0||dismissDirection)return;
+  pointerStart.current={id:-1,x:event.clientX,y:event.clientY};
+  didDrag.current=false;
+ };
+ useEffect(()=>{
+  const move=(event:MouseEvent)=>{
+   const start=pointerStart.current;
+   if(!start||start.id!==-1)return;
+   const dx=event.clientX-start.x;
+   if(Math.abs(dx)>5)didDrag.current=true;
+   if(didDrag.current)setDragX(dx);
+  };
+  const up=(event:MouseEvent)=>{
+   const start=pointerStart.current;
+   if(!start||start.id!==-1)return;
+   const dx=event.clientX-start.x;
+   pointerStart.current=null;
+   if(Math.abs(dx)>=65){
+    didDrag.current=true;
+    setDismissDirection(dx<0?-1:1);
+   }else{
+    setDragX(0);
+    didDrag.current=Math.abs(dx)>5;
+   }
+  };
+  window.addEventListener("mousemove",move);
+  window.addEventListener("mouseup",up);
+  return()=>{
+   window.removeEventListener("mousemove",move);
+   window.removeEventListener("mouseup",up);
+  };
+ },[]);
+
  useEffect(()=>{
   const stage=stageRef.current;
   if(!stage)return;
@@ -317,6 +351,7 @@ function ProjectDeck({reduced}:{reduced:boolean}){
     const cardTransition=dismissDirection&&isTop?{duration:.48,ease:[.22,1,.36,1] as const}:{type:"spring" as const,stiffness:280,damping:28,delay:entered&&!reduced?i*.075:0};
     return <motion.div key={p.name} className="project-deck-card"
      style={{zIndex:order.length-i,pointerEvents:isTop?"auto":"none"}}
+     onMouseDown={isTop?handleMouseDown:undefined}
      onPointerDown={isTop?handlePointerDown:undefined}
      onPointerMove={isTop?handlePointerMove:undefined}
      onPointerUp={isTop?handlePointerUp:undefined}
