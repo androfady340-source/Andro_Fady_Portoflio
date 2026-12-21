@@ -243,11 +243,13 @@ function SpaceBackdrop(){return <div className="space-backdrop" aria-hidden="tru
 
 function ProjectDeck({reduced}:{reduced:boolean}){
  const [order,setOrder]=useState(projects);
+ const [explored,setExplored]=useState(0);
  const [dismissDirection,setDismissDirection]=useState<1|-1|null>(null);
  const dismiss=(direction:1|-1)=>setDismissDirection(direction);
  const finishDismiss=()=>{
   if(!dismissDirection)return;
   setOrder(current=>[...current.slice(1),current[0]]);
+  setExplored(current=>Math.min(8,current+1));
   setDismissDirection(null);
  };
  const onDragEnd=(_event:MouseEvent|TouchEvent|PointerEvent,info:{offset:{x:number};velocity:{x:number}})=>{
@@ -268,7 +270,7 @@ function ProjectDeck({reduced}:{reduced:boolean}){
      className="project-card project-deck-card" style={{zIndex:order.length-i}}
      drag={isTop&&!reduced?"x":false} dragConstraints={{left:0,right:0}} dragElastic={.82}
      onDragEnd={isTop?onDragEnd:undefined} onKeyDown={isTop?onKeyDown:undefined}
-     animate={isTop&&dismissDirection?{x:dismissDirection*Math.max(900,window.innerWidth),opacity:0,rotate:dismissDirection*16}:{x:0,y:-i*17,scale:1-i*.016,rotate:isTop?0:(i%2===0?.35:-.35)}}
+     animate={isTop&&dismissDirection?{x:dismissDirection*Math.max(900,window.innerWidth),opacity:0,rotate:dismissDirection*16} :{x:0,y:-i*17,scale:1-i*.016,opacity:1,rotate:isTop?0:(i%2===0?.35:-.35)}}
      transition={cardTransition} onAnimationComplete={isTop?finishDismiss:undefined}
      whileHover={isTop&&!reduced&&!dismissDirection?{y:-5}:undefined}
      aria-label={p.name+" — open project website. Drag left or right to move to the next project."}>
@@ -285,11 +287,11 @@ function ProjectDeck({reduced}:{reduced:boolean}){
    })}
   </div>
   <div className="project-deck-controls">
-   <span className="project-deck-count">{String(9-order.length).padStart(2,"0")} <i>/</i> 08 EXPLORED</span>
+   <span className="project-deck-count">{String(explored).padStart(2,"0")} <i>/</i> 08 EXPLORED</span>
    <span className="project-deck-hint">DRAG OR SWIPE LEFT / RIGHT <span>↔</span></span>
    <div className="project-deck-actions">
-    <button type="button" aria-label="Move current project left" onClick={()=>dismiss(-1)}>←</button>
-    <button type="button" aria-label="Move current project right" onClick={()=>dismiss(1)}>→</button>
+    <button type="button" aria-label="Move current project left" onClick={()=>dismiss(-1)} disabled={!!dismissDirection}>←</button>
+    <button type="button" aria-label="Move current project right" onClick={()=>dismiss(1)} disabled={!!dismissDirection}>→</button>
    </div>
   </div>
  </div>;
