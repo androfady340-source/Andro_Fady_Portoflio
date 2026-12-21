@@ -944,3 +944,48 @@
  .project-deck-card{cursor:pointer;touch-action:pan-y}
  .project-deck-actions button{transition:none}
 }
+
+
+/* Corrected swipe deck: dismissed cards leave the active stack permanently. */
+.project-deck-card{
+ position:absolute!important;top:116px;left:50%;translate:-50% 0;
+ width:min(100%,760px);margin:0!important;transform-origin:center top;
+ box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(170,205,235,.08);
+ will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+.project-deck-card:active{cursor:grabbing}
+.project-deck-link{display:block;width:100%;height:100%;cursor:pointer}
+.project-deck-card .project-image-wrap{height:300px}
+.project-deck-card .project-live-frame,
+.project-deck-card .money-tracker-shot,
+.project-deck-card .mat3ami-shot{pointer-events:none}
+.project-deck-completed{width:min(100%,760px);margin:18px auto 0;padding-top:13px;border-top:1px solid rgba(176,205,232,.13)}
+.project-deck-completed-label{display:block;margin-bottom:9px;color:#7890a6;font:8px 'DM Mono',monospace;letter-spacing:.18em}
+.project-deck-completed-list{display:flex;flex-wrap:wrap;gap:7px}
+.project-deck-completed-list a{padding:7px 10px;border:1px solid rgba(176,205,232,.13);color:#8da2b7;font:8px 'DM Mono',monospace;letter-spacing:.04em;text-decoration:none;transition:border-color .2s,color .2s}
+.project-deck-completed-list a:hover{border-color:#8dcaff;color:#dceafa}
+.project-deck-completed-list a span{margin:0 5px;color:#c5d5e4}
+.project-deck-finished{position:absolute;top:145px;left:50%;translate:-50% 0;width:min(100%,760px);padding:75px 20px;text-align:center;border:1px solid rgba(176,205,232,.17);background:rgba(10,17,27,.94)}
+.project-deck-finished>span{display:block;color:#8dcaff;font:10px 'DM Mono',monospace;letter-spacing:.18em}
+.project-deck-finished strong{display:block;margin-top:14px;color:#e4edf6;font-size:clamp(20px,4vw,30px);letter-spacing:.06em}
+.project-deck-finished p{color:#91a5b8;font-size:12px}
+.project-deck-finished button{margin-top:16px;padding:11px 16px;border:1px solid rgba(176,205,232,.3);background:transparent;color:#dceafa;font:9px 'DM Mono',monospace;letter-spacing:.12em;cursor:pointer}
+@media(max-width:900px){
+ .project-deck-card{top:108px;width:min(100%,700px)}
+ .project-deck-card .project-image-wrap{height:260px}
+}
+@media(max-width:650px){
+ .project-deck-card{top:96px;width:100%}
+ .project-deck-card .project-image-wrap{height:225px}
+ .project-deck-card .project-info{padding:17px 16px 19px;gap:12px}
+ .project-deck-card .project-info h3{font-size:17px}
+ .project-deck-card .project-info p{font-size:10px}
+ .project-deck-card .project-open{width:34px;height:34px;right:12px;top:12px}
+ .project-deck-card .project-number{left:14px;top:14px}
+ .project-deck-card .project-image-label{left:14px;bottom:13px}
+ .project-deck-finished{top:110px;padding:55px 14px}
+}
+@media(max-width:380px){
+ .project-deck-card .project-image-wrap{height:205px}
+ .project-deck-card .project-info p{font-size:9px}
+}
