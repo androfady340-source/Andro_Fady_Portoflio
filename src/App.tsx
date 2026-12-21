@@ -287,6 +287,8 @@ function ProjectDeck({reduced}:{reduced:boolean}){
  };
  const handleMouseDown=(event:React.MouseEvent<HTMLDivElement>)=>{
   if(event.button!==0||dismissDirection)return;
+  // Keep the left mouse button held while the card follows the pointer.
+  event.preventDefault();
   pointerStart.current={id:-1,x:event.clientX,y:event.clientY};
   didDrag.current=false;
  };
@@ -295,8 +297,9 @@ function ProjectDeck({reduced}:{reduced:boolean}){
    const start=pointerStart.current;
    if(!start||start.id!==-1)return;
    const dx=event.clientX-start.x;
-   if(Math.abs(dx)>5)didDrag.current=true;
-   if(didDrag.current)setDragX(dx);
+   if(Math.abs(dx)>4)didDrag.current=true;
+   // Follow the mouse with a restrained, slightly eased movement.
+   if(didDrag.current)setDragX(Math.max(-220,Math.min(220,dx*.72)));
   };
   const up=(event:MouseEvent)=>{
    const start=pointerStart.current;
@@ -358,8 +361,8 @@ function ProjectDeck({reduced}:{reduced:boolean}){
      onPointerCancel={isTop?handlePointerCancel:undefined}
      animate={isTop&&dismissDirection
       ?{x:dismissDirection*Math.max(1000,window.innerWidth),y:620,opacity:0,rotate:dismissDirection*18,scale:.94}
-      :{x:isTop?dragX:0,y:entered?-i*17:75+i*4,scale:entered?1-i*.016:.94,opacity:entered?1:0,rotate:isTop?0:(i%2===0?.35:-.35)}}
-     transition={isTop&&dragX!==0?{duration:0}:cardTransition}
+      :{x:isTop?dragX:0,y:entered?-i*17:75+i*4,scale:entered?1-i*.016:.94,opacity:entered?1:0,rotate:isTop?dragX*.022:(i%2===0?.35:-.35)}}
+     transition={isTop&&dragX!==0?{duration:.045,ease:"linear"}:cardTransition}
      onAnimationComplete={isTop&&dismissDirection?finishDismiss:undefined}
      whileHover={isTop&&!dismissDirection?{y:-5}:undefined}
      onClickCapture={(event)=>{if(didDrag.current){event.preventDefault();event.stopPropagation();didDrag.current=false;}}}>
