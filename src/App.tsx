@@ -244,8 +244,19 @@ function SpaceBackdrop(){return <div className="space-backdrop" aria-hidden="tru
 function ProjectDeck({reduced}:{reduced:boolean}){
  const [order,setOrder]=useState(projects);
  const [explored,setExplored]=useState(0);
+ const [entered,setEntered]=useState(false);
+ const stageRef=useRef<HTMLDivElement|null>(null);
  const [dismissDirection,setDismissDirection]=useState<1|-1|null>(null);
  const dismiss=(direction:1|-1)=>setDismissDirection(direction);
+ useEffect(()=>{
+  const stage=stageRef.current;
+  if(!stage)return;
+  const observer=new IntersectionObserver(([entry])=>{
+   if(entry.isIntersecting){setEntered(true);observer.disconnect();}
+  },{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+  observer.observe(stage);
+  return()=>observer.disconnect();
+ },[]);
  const finishDismiss=()=>{
   if(!dismissDirection)return;
   setOrder(current=>[...current.slice(1),current[0]]);
@@ -262,10 +273,10 @@ function ProjectDeck({reduced}:{reduced:boolean}){
   }
  };
  return <div className="project-deck" aria-label="Swipeable project portfolio">
-  <div className="project-deck-stage">
+  <div className="project-deck-stage" ref={stageRef}>
    {order.map((p,i)=>{
     const isTop=i===0;
-    const cardTransition=dismissDirection&&isTop?{duration:.34,ease:[.22,1,.36,1] as const}:{type:"spring" as const,stiffness:280,damping:28};
+    const cardTransition=dismissDirection&&isTop?{duration:.34,ease:[.22,1,.36,1] as const}:{type:"spring" as const,stiffness:280,damping:28,delay:entered&&!reduced?i*.075:0};
     return <motion.a key={p.name} href={p.url} target="_blank" rel="noreferrer"
      className="project-card project-deck-card" style={{zIndex:order.length-i}}
      drag={isTop&&!reduced?"x":false} dragConstraints={{left:0,right:0}} dragElastic={.82}
