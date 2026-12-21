@@ -1068,3 +1068,22 @@
   object-fit:cover!important;
   object-position:top center!important;
 }
+
+
+/* Give the explored-project grid more room and keep live previews at desktop scale. */
+.project-deck-completed{width:min(100%,900px)!important}
+.project-deck-completed-image > iframe.project-live-frame{
+  width:200%!important;
+  height:200%!important;
+  transform:scale(.5)!important;
+  transform-origin:top left!important;
+}
+@media(max-width:650px){
+  .project-deck-completed{width:100%!important}
+  .project-deck-completed-image > iframe.project-live-frame{
+    width:200%!important;
+    height:200%!important;
+    transform:scale(.5)!important;
+    transform-origin:top left!important;
+  }
+}
