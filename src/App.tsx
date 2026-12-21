@@ -395,7 +395,7 @@ function ProjectDeck({reduced}:{reduced:boolean}){
    <div className="project-deck-completed-list">
     {completed.map(p=><a key={p.name} className="project-deck-completed-card" href={p.url} target="_blank" rel="noreferrer">
      <div className="project-deck-completed-image">
-      {p.name==="MONEY TRACKER"?<img className="money-tracker-shot" src="/money-tracker-preview.svg" alt="Money Tracker homepage preview" loading="lazy"/>:p.name==="MAT3AMI"?<img className="mat3ami-shot" src={projectCovers[p.name]} alt="Mat3ami project preview" loading="lazy"/>:<iframe className="project-live-frame" src={p.url} title={p.name+" live homepage preview"} loading="lazy" tabIndex={-1} referrerPolicy="no-referrer"/>}
+      <img src={p.name==="MONEY TRACKER"?"/money-tracker-preview.svg":projectCovers[p.name]} alt={p.name+" project preview"} loading="lazy" decoding="async"/>
       <span>{p.num}</span><ArrowUpRight size={16}/>
      </div>
      <div className="project-deck-completed-info"><strong>{p.name}</strong><small>{p.type}</small><p>{p.desc}</p></div>
