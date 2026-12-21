@@ -275,7 +275,9 @@ function ProjectDeck({reduced}:{reduced:boolean}){
    setDismissDirection(dx<0?-1:1);
   }else{
    setDragX(0);
-   didDrag.current=false;
+   // Keep the click suppressed if the pointer actually moved, even when the swipe
+   // was too short to dismiss the card.
+   didDrag.current=Math.abs(dx)>5;
   }
  };
  const handlePointerCancel=()=>{
