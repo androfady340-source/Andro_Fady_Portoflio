@@ -54,7 +54,7 @@ function ParticleAssembly(){
   const ctx=canvas?.getContext('2d',{alpha:true});
   if(!stage||!canvas||!ctx)return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let raf=0,width=0,height=0,dpr=1,visible=false,scrollProgress=0;
+  let raf=0,width=0,height=0,dpr=1,visible=false,scrollProgress=0,lastFrame=0;
   const clamp=(v:number)=>Math.max(0,Math.min(1,v));
   const smooth=(a:number,b:number,v:number)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
   const resize=()=>{
@@ -72,6 +72,9 @@ function ParticleAssembly(){
   };
   const draw=()=>{
    raf=0;
+   const now=performance.now();
+   if(!reduced&&visible&&now-lastFrame<1000/30){raf=requestAnimationFrame(draw);return;}
+   lastFrame=now;
    const progress=reduced ? .55 : scrollProgress;
    const assemble=smooth(.08,.43,progress);
    const disperse=smooth(.68,.98,progress);
@@ -370,7 +373,7 @@ function ProjectDeck({reduced}:{reduced:boolean}){
       onKeyDown={isTop?onKeyDown:undefined}
       aria-label={p.name+" — open project website. Drag left or right to move it to the completed stack."}>
       <div className="project-image-wrap">
-       {p.name==="MONEY TRACKER"?<img className="money-tracker-shot" src="/money-tracker-preview.svg" alt="Money Tracker homepage preview" loading="lazy" />:p.name==="MAT3AMI"?<img className="mat3ami-shot" src={projectCovers[p.name]} alt="Mat3ami restaurant food and menu preview" loading="lazy" />:<iframe className="project-live-frame" src={p.url} title={p.name+" live homepage preview"} loading="lazy" tabIndex={-1} referrerPolicy="no-referrer" />}
+       {p.name==="MONEY TRACKER"?<img className="money-tracker-shot" src="/money-tracker-preview.svg" alt="Money Tracker homepage preview" loading="lazy" />:p.name==="MAT3AMI"?<img className="mat3ami-shot" src={projectCovers[p.name]} alt="Mat3ami restaurant food and menu preview" loading="lazy" />:isTop?<iframe className="project-live-frame" src={p.url} title={p.name+" live homepage preview"} loading="lazy" tabIndex={-1} referrerPolicy="no-referrer" />:null}
        <div className="project-image-fallback" style={{backgroundImage:"url("+projectCovers[p.name]+")"}}/>
        {isTop&&<ProjectParticleReveal/>}
        <div className="project-image-overlay"/>
