@@ -1019,8 +1019,8 @@
  .project-deck-completed-heading>span:last-child{font-size:7px}
 }
 
-/* Explored cards: keep the original large project media size in a two-column grid on every device. */
-.project-deck-completed{width:min(100%,900px);margin:24px auto 0}
+/* Explored cards match the active project card's media dimensions and layout. */
+.project-deck-completed{width:min(100%,760px);margin:24px auto 0}
 .project-deck-completed-list{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
@@ -1030,21 +1030,20 @@
 }
 .project-deck-completed-card{width:100%;min-width:0;height:100%;display:flex;flex-direction:column}
 .project-deck-completed-image{height:300px;min-height:300px;flex:0 0 300px}
-.project-deck-completed-info{flex:1;padding:17px 16px 19px}
-.project-deck-completed-info strong{font-size:14px}
-.project-deck-completed-info small{font-size:9px}
-.project-deck-completed-info p{font-size:11px}
+.project-deck-completed-info{flex:1;padding:23px 24px 25px}
+.project-deck-completed-info strong{font-size:20px;letter-spacing:.02em}
+.project-deck-completed-info small{font-size:8px}
+.project-deck-completed-info p{font-size:11px;line-height:1.6}
 @media(max-width:900px){
  .project-deck-completed-image{height:260px;min-height:260px;flex-basis:260px}
+ .project-deck-completed-info{padding:18px 16px 20px}
+ .project-deck-completed-info strong{font-size:16px}
 }
 @media(max-width:650px){
  .project-deck-completed-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .project-deck-completed-image{height:225px;min-height:225px;flex-basis:225px}
+ .project-deck-completed-image{height:260px;min-height:260px;flex-basis:260px}
  .project-deck-completed-info{padding:13px 11px 15px}
- .project-deck-completed-info strong{font-size:11px}
+ .project-deck-completed-info strong{font-size:12px}
  .project-deck-completed-info small{font-size:8px}
- .project-deck-completed-info p{font-size:9px}
-}
-@media(max-width:380px){
- .project-deck-completed-image{height:205px;min-height:205px;flex-basis:205px}
+ .project-deck-completed-info p{font-size:10px}
 }
