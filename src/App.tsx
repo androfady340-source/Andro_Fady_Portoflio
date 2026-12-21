@@ -268,8 +268,10 @@ function ProjectDeck({reduced}:{reduced:boolean}){
   didDrag.current=false;
  };
  const onDragEnd=(_event:MouseEvent|TouchEvent|PointerEvent,info:{offset:{x:number};velocity:{x:number}})=>{
-  if(Math.abs(info.offset.x)>95||Math.abs(info.velocity.x)>650){
-   setDismissDirection(info.offset.x<0?-1:1);
+  const distance=info.offset.x;
+  const speed=info.velocity.x;
+  if(Math.abs(distance)>65||Math.abs(speed)>500){
+   setDismissDirection(distance!==0?(distance<0?-1:1):(speed<0?-1:1));
   }else{
    didDrag.current=false;
   }
@@ -288,7 +290,7 @@ function ProjectDeck({reduced}:{reduced:boolean}){
     return <motion.div key={p.name} className="project-deck-card"
      style={{zIndex:order.length-i,pointerEvents:isTop?"auto":"none"}}
      drag={isTop&&!dismissDirection?"x":false}
-     dragConstraints={{left:0,right:0}} dragElastic={.72}
+     dragConstraints={{left:0,right:0}} dragElastic={.82} dragMomentum={false}
      onDragStart={()=>{didDrag.current=true;}}
      onDragEnd={isTop?onDragEnd:undefined}
      animate={isTop&&dismissDirection
@@ -318,10 +320,6 @@ function ProjectDeck({reduced}:{reduced:boolean}){
   <div className="project-deck-controls">
    <span className="project-deck-count">{String(explored).padStart(2,"0")} <i>/</i> 08 EXPLORED</span>
    <span className="project-deck-hint">DRAG OR SWIPE LEFT / RIGHT <span>↔</span></span>
-   <div className="project-deck-actions">
-    <button type="button" aria-label="Move current project left" onClick={()=>setDismissDirection(-1)} disabled={!order.length||!!dismissDirection}>←</button>
-    <button type="button" aria-label="Move current project right" onClick={()=>setDismissDirection(1)} disabled={!order.length||!!dismissDirection}>→</button>
-   </div>
   </div>
   {completed.length>0&&<div className="project-deck-completed" aria-label="Projects already explored">
    <div className="project-deck-completed-heading"><span className="project-deck-completed-label">EXPLORED PROJECTS</span><span>SCROLL TO SEE MORE ↔</span></div>
