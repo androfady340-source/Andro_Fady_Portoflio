@@ -876,3 +876,71 @@
 @media (max-width:650px) {
   .topbar { display:none!important; }
 }
+
+
+/* Stacked swipe deck for the selected projects — existing project media is preserved. */
+.project-deck{width:min(100%,900px);margin:0 auto;position:relative}
+.project-deck-stage{position:relative;width:100%;height:660px;isolation:isolate;overflow:visible}
+.project-deck-card{
+ position:absolute!important;top:116px;left:50%;translate:-50% 0;
+ width:min(100%,760px);margin:0!important;transform-origin:center top;
+ cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+ box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(170,205,235,.08);
+ will-change:transform;
+}
+.project-deck-card:active{cursor:grabbing}
+.project-deck-card .project-image-wrap{height:300px}
+.project-deck-card .project-live-frame,
+.project-deck-card .money-tracker-shot,
+.project-deck-card .mat3ami-shot{pointer-events:none}
+.project-deck-controls{
+ width:min(100%,760px);margin:0 auto;
+ display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:20px;
+ border-top:1px solid var(--line);padding-top:17px;
+}
+.project-deck-count,.project-deck-hint{
+ color:#91a5b8;font:9px 'DM Mono',monospace;letter-spacing:.12em;
+}
+.project-deck-count i{font-style:normal;color:#79bfff;margin:0 5px}
+.project-deck-hint{text-align:center}
+.project-deck-hint span{color:#8dcaff;font-size:14px;margin-left:6px}
+.project-deck-actions{display:flex;gap:8px}
+.project-deck-actions button{
+ width:38px;height:38px;border:1px solid rgba(176,205,232,.28);
+ background:rgba(9,17,27,.82);color:#dceafa;font-size:18px;
+ cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .25s;
+}
+.project-deck-actions button:hover:not(:disabled){
+ background:#dceafa;color:#07111c;border-color:#dceafa;transform:translateY(-2px)
+}
+.project-deck-actions button:disabled{opacity:.35;cursor:wait}
+@media(max-width:900px){
+ .project-deck-stage{height:625px}
+ .project-deck-card{top:108px;width:min(100%,700px)}
+ .project-deck-card .project-image-wrap{height:260px}
+}
+@media(max-width:650px){
+ .project-deck{width:100%}
+ .project-deck-stage{height:560px}
+ .project-deck-card{top:96px;width:100%}
+ .project-deck-card .project-image-wrap{height:225px}
+ .project-deck-card .project-info{padding:17px 16px 19px;gap:12px}
+ .project-deck-card .project-info h3{font-size:17px}
+ .project-deck-card .project-info p{font-size:10px}
+ .project-deck-card .project-open{width:34px;height:34px;right:12px;top:12px}
+ .project-deck-card .project-number{left:14px;top:14px}
+ .project-deck-card .project-image-label{left:14px;bottom:13px}
+ .project-deck-controls{grid-template-columns:1fr auto;gap:10px;padding-top:13px}
+ .project-deck-hint{grid-column:1;grid-row:2;text-align:left;font-size:8px}
+ .project-deck-actions{grid-column:2;grid-row:1 / span 2}
+ .project-deck-actions button{width:36px;height:36px}
+}
+@media(max-width:380px){
+ .project-deck-stage{height:535px}
+ .project-deck-card .project-image-wrap{height:205px}
+ .project-deck-card .project-info p{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-deck-card{cursor:pointer;touch-action:pan-y}
+ .project-deck-actions button{transition:none}
+}
