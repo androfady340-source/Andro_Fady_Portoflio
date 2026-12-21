@@ -287,7 +287,7 @@ function ProjectDeck({reduced}:{reduced:boolean}){
     const cardTransition=dismissDirection&&isTop?{duration:.48,ease:[.22,1,.36,1] as const}:{type:"spring" as const,stiffness:280,damping:28,delay:entered&&!reduced?i*.075:0};
     return <motion.div key={p.name} className="project-deck-card"
      style={{zIndex:order.length-i,pointerEvents:isTop?"auto":"none"}}
-     drag={isTop&&!reduced&&!dismissDirection?"x":false}
+     drag={isTop&&!dismissDirection?"x":false}
      dragConstraints={{left:0,right:0}} dragElastic={.72}
      onDragStart={()=>{didDrag.current=true;}}
      onDragEnd={isTop?onDragEnd:undefined}
@@ -296,7 +296,7 @@ function ProjectDeck({reduced}:{reduced:boolean}){
       :{x:0,y:entered?-i*17:75+i*4,scale:entered?1-i*.016:.94,opacity:entered?1:0,rotate:isTop?0:(i%2===0?.35:-.35)}}
      transition={cardTransition}
      onAnimationComplete={isTop&&dismissDirection?finishDismiss:undefined}
-     whileHover={isTop&&!reduced&&!dismissDirection?{y:-5}:undefined}
+     whileHover={isTop&&!dismissDirection?{y:-5}:undefined}
      onClickCapture={(event)=>{if(didDrag.current){event.preventDefault();event.stopPropagation();didDrag.current=false;}}}>
      <a href={p.url} target="_blank" rel="noreferrer" className="project-card project-deck-link"
       onKeyDown={isTop?onKeyDown:undefined}
