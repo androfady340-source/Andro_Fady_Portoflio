@@ -281,7 +281,7 @@ function ProjectDeck({reduced}:{reduced:boolean}){
      className="project-card project-deck-card" style={{zIndex:order.length-i}}
      drag={isTop&&!reduced?"x":false} dragConstraints={{left:0,right:0}} dragElastic={.82}
      onDragEnd={isTop?onDragEnd:undefined} onKeyDown={isTop?onKeyDown:undefined}
-     animate={isTop&&dismissDirection?{x:dismissDirection*Math.max(900,window.innerWidth),opacity:0,rotate:dismissDirection*16} :{x:0,y:-i*17,scale:1-i*.016,opacity:1,rotate:isTop?0:(i%2===0?.35:-.35)}}
+     animate={isTop&&dismissDirection?{x:dismissDirection*Math.max(900,window.innerWidth),opacity:0,rotate:dismissDirection*16} :{x:0,y:entered?-i*17:75+i*4,scale:entered?1-i*.016:.94,opacity:entered?1:0,rotate:isTop?0:(i%2===0?.35:-.35)}}
      transition={cardTransition} onAnimationComplete={isTop?finishDismiss:undefined}
      whileHover={isTop&&!reduced&&!dismissDirection?{y:-5}:undefined}
      aria-label={p.name+" — open project website. Drag left or right to move to the next project."}>
