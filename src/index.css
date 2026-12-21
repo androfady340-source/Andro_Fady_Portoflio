@@ -1112,3 +1112,17 @@
   object-fit:cover!important;
   object-position:center 48%!important;
 }
+
+
+/* Project deck: prevent unrelated stock covers and text from showing through stacked cards. */
+.project-deck-card .project-image-fallback {
+  display:none!important;
+}
+.project-deck-card .project-card {
+  background:#080d14!important;
+  opacity:1!important;
+}
+.project-deck-card .project-info {
+  background:#080d14!important;
+  opacity:1!important;
+}
