@@ -243,11 +243,12 @@ function SpaceBackdrop(){return <div className="space-backdrop" aria-hidden="tru
 
 function ProjectDeck({reduced}:{reduced:boolean}){
  const [order,setOrder]=useState(projects);
+ const [completed,setCompleted]=useState<typeof projects>([]);
  const [explored,setExplored]=useState(0);
  const [entered,setEntered]=useState(false);
- const stageRef=useRef<HTMLDivElement|null>(null);
  const [dismissDirection,setDismissDirection]=useState<1|-1|null>(null);
- const dismiss=(direction:1|-1)=>setDismissDirection(direction);
+ const stageRef=useRef<HTMLDivElement|null>(null);
+ const didDrag=useRef(false);
  useEffect(()=>{
   const stage=stageRef.current;
   if(!stage)return;
@@ -258,53 +259,76 @@ function ProjectDeck({reduced}:{reduced:boolean}){
   return()=>observer.disconnect();
  },[]);
  const finishDismiss=()=>{
-  if(!dismissDirection)return;
-  setOrder(current=>[...current.slice(1),current[0]]);
+  if(!dismissDirection||!order.length)return;
+  const finished=order[0];
+  setCompleted(current=>[...current,finished]);
+  setOrder(current=>current.slice(1));
   setExplored(current=>Math.min(8,current+1));
   setDismissDirection(null);
+  didDrag.current=false;
  };
  const onDragEnd=(_event:MouseEvent|TouchEvent|PointerEvent,info:{offset:{x:number};velocity:{x:number}})=>{
-  if(Math.abs(info.offset.x)>95||Math.abs(info.velocity.x)>650) dismiss(info.offset.x<0?-1:1);
+  if(Math.abs(info.offset.x)>95||Math.abs(info.velocity.x)>650){
+   setDismissDirection(info.offset.x<0?-1:1);
+  }else{
+   didDrag.current=false;
+  }
  };
  const onKeyDown=(event:React.KeyboardEvent<HTMLAnchorElement>)=>{
   if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
    event.preventDefault();
-   dismiss(event.key==="ArrowLeft"?-1:1);
+   setDismissDirection(event.key==="ArrowLeft"?-1:1);
   }
  };
  return <div className="project-deck" aria-label="Swipeable project portfolio">
   <div className="project-deck-stage" ref={stageRef}>
    {order.map((p,i)=>{
     const isTop=i===0;
-    const cardTransition=dismissDirection&&isTop?{duration:.34,ease:[.22,1,.36,1] as const}:{type:"spring" as const,stiffness:280,damping:28,delay:entered&&!reduced?i*.075:0};
-    return <motion.a key={p.name} href={p.url} target="_blank" rel="noreferrer"
-     className="project-card project-deck-card" style={{zIndex:order.length-i}}
-     drag={isTop&&!reduced?"x":false} dragConstraints={{left:0,right:0}} dragElastic={.82}
-     onDragEnd={isTop?onDragEnd:undefined} onKeyDown={isTop?onKeyDown:undefined}
-     animate={isTop&&dismissDirection?{x:dismissDirection*Math.max(900,window.innerWidth),opacity:0,rotate:dismissDirection*16} :{x:0,y:entered?-i*17:75+i*4,scale:entered?1-i*.016:.94,opacity:entered?1:0,rotate:isTop?0:(i%2===0?.35:-.35)}}
-     transition={cardTransition} onAnimationComplete={isTop?finishDismiss:undefined}
+    const cardTransition=dismissDirection&&isTop?{duration:.48,ease:[.22,1,.36,1] as const}:{type:"spring" as const,stiffness:280,damping:28,delay:entered&&!reduced?i*.075:0};
+    return <motion.div key={p.name} className="project-deck-card"
+     style={{zIndex:order.length-i,pointerEvents:isTop?"auto":"none"}}
+     drag={isTop&&!reduced&&!dismissDirection?"x":false}
+     dragConstraints={{left:0,right:0}} dragElastic={.72}
+     onDragStart={()=>{didDrag.current=true;}}
+     onDragEnd={isTop?onDragEnd:undefined}
+     animate={isTop&&dismissDirection
+      ?{x:dismissDirection*Math.max(1000,window.innerWidth),y:620,opacity:0,rotate:dismissDirection*18,scale:.94}
+      :{x:0,y:entered?-i*17:75+i*4,scale:entered?1-i*.016:.94,opacity:entered?1:0,rotate:isTop?0:(i%2===0?.35:-.35)}}
+     transition={cardTransition}
+     onAnimationComplete={isTop&&dismissDirection?finishDismiss:undefined}
      whileHover={isTop&&!reduced&&!dismissDirection?{y:-5}:undefined}
-     aria-label={p.name+" — open project website. Drag left or right to move to the next project."}>
-     <div className="project-image-wrap">
-      {p.name==="MONEY TRACKER"?<img className="money-tracker-shot" src="/money-tracker-preview.svg" alt="Money Tracker homepage preview" loading="lazy" />:p.name==="MAT3AMI"?<img className="mat3ami-shot" src={projectCovers[p.name]} alt="Mat3ami restaurant food and menu preview" loading="lazy" />:<iframe className="project-live-frame" src={p.url} title={p.name+" live homepage preview"} loading="lazy" tabIndex={-1} referrerPolicy="no-referrer" />}
-      <div className="project-image-fallback" style={{backgroundImage:"url("+projectCovers[p.name]+")"}}/>
-      {isTop&&<ProjectParticleReveal/>}
-      <div className="project-image-overlay"/>
-      <span className="project-number">{p.num}</span><span className="project-open"><ArrowUpRight size={21}/></span>
-      <span className="project-image-label">LIVE EXPERIENCE / {p.num}</span>
-     </div>
-     <div className="project-info"><div><span>{p.type}</span><h3>{p.name}</h3><p>{p.desc}</p></div><ArrowUpRight className="project-arrow" size={19}/></div>
-    </motion.a>;
+     onClickCapture={(event)=>{if(didDrag.current){event.preventDefault();event.stopPropagation();didDrag.current=false;}}}>
+     <a href={p.url} target="_blank" rel="noreferrer" className="project-card project-deck-link"
+      onKeyDown={isTop?onKeyDown:undefined}
+      aria-label={p.name+" — open project website. Drag left or right to move it to the completed stack."}>
+      <div className="project-image-wrap">
+       {p.name==="MONEY TRACKER"?<img className="money-tracker-shot" src="/money-tracker-preview.svg" alt="Money Tracker homepage preview" loading="lazy" />:p.name==="MAT3AMI"?<img className="mat3ami-shot" src={projectCovers[p.name]} alt="Mat3ami restaurant food and menu preview" loading="lazy" />:<iframe className="project-live-frame" src={p.url} title={p.name+" live homepage preview"} loading="lazy" tabIndex={-1} referrerPolicy="no-referrer" />}
+       <div className="project-image-fallback" style={{backgroundImage:"url("+projectCovers[p.name]+")"}}/>
+       {isTop&&<ProjectParticleReveal/>}
+       <div className="project-image-overlay"/>
+       <span className="project-number">{p.num}</span><span className="project-open"><ArrowUpRight size={21}/></span>
+       <span className="project-image-label">LIVE EXPERIENCE / {p.num}</span>
+      </div>
+      <div className="project-info"><div><span>{p.type}</span><h3>{p.name}</h3><p>{p.desc}</p></div><ArrowUpRight className="project-arrow" size={19}/></div>
+     </a>
+    </motion.div>;
    })}
+   {order.length===0&&<div className="project-deck-finished"><span>08 / 08</span><strong>ALL PROJECTS EXPLORED</strong><p>You've reached the end of the collection.</p><button type="button" onClick={()=>{setOrder(projects);setCompleted([]);setExplored(0);}}>REPLAY THE DECK ↺</button></div>}
   </div>
   <div className="project-deck-controls">
    <span className="project-deck-count">{String(explored).padStart(2,"0")} <i>/</i> 08 EXPLORED</span>
    <span className="project-deck-hint">DRAG OR SWIPE LEFT / RIGHT <span>↔</span></span>
    <div className="project-deck-actions">
-    <button type="button" aria-label="Move current project left" onClick={()=>dismiss(-1)} disabled={!!dismissDirection}>←</button>
-    <button type="button" aria-label="Move current project right" onClick={()=>dismiss(1)} disabled={!!dismissDirection}>→</button>
+    <button type="button" aria-label="Move current project left" onClick={()=>setDismissDirection(-1)} disabled={!order.length||!!dismissDirection}>←</button>
+    <button type="button" aria-label="Move current project right" onClick={()=>setDismissDirection(1)} disabled={!order.length||!!dismissDirection}>→</button>
    </div>
   </div>
+  {completed.length>0&&<div className="project-deck-completed" aria-label="Projects already explored">
+   <span className="project-deck-completed-label">EXPLORED</span>
+   <div className="project-deck-completed-list">
+    {completed.map(p=><a key={p.name} href={p.url} target="_blank" rel="noreferrer">{p.num} <span>{p.name}</span> ↗</a>)}
+   </div>
+  </div>}
  </div>;
 }
 
