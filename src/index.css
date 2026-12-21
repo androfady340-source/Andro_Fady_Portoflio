@@ -989,3 +989,26 @@
  .project-deck-card .project-image-wrap{height:205px}
  .project-deck-card .project-info p{font-size:9px}
 }
+
+
+/* Explored projects become individual cards in a manually scrollable rail below the active deck. */
+.project-deck-completed{width:min(100%,760px);margin:24px auto 0;padding-top:16px;border-top:1px solid rgba(176,205,232,.14)}
+.project-deck-completed-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.project-deck-completed-heading>span:last-child{color:#728ba2;font:8px 'DM Mono',monospace;letter-spacing:.12em}
+.project-deck-completed-label{display:block;color:#9bb4ca;font:9px 'DM Mono',monospace;letter-spacing:.18em}
+.project-deck-completed-list{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(141,202,255,.42) rgba(255,255,255,.06);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.project-deck-completed-card{display:block;flex:0 0 228px;min-width:0;overflow:hidden;scroll-snap-align:start;text-decoration:none;border:1px solid rgba(176,205,232,.16);background:rgba(8,16,27,.88);transition:transform .28s ease,border-color .28s ease,background .28s ease}
+.project-deck-completed-card:hover{transform:translateY(-4px);border-color:rgba(141,202,255,.55);background:rgba(12,25,40,.96)}
+.project-deck-completed-image{height:102px;position:relative;display:flex;align-items:flex-start;justify-content:space-between;padding:10px;background-size:cover;background-position:center}
+.project-deck-completed-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,8,14,.38),rgba(3,8,14,.08) 48%,rgba(3,8,14,.68))}
+.project-deck-completed-image span,.project-deck-completed-image svg{position:relative;z-index:1;color:#f0f7ff}
+.project-deck-completed-info{padding:12px 13px 14px}
+.project-deck-completed-info strong{display:block;color:#e4edf6;font-size:12px;letter-spacing:.04em}
+.project-deck-completed-info small{display:block;margin-top:5px;color:#8ab5d9;font:8px 'DM Mono',monospace;letter-spacing:.1em}
+.project-deck-completed-info p{margin:7px 0 0;color:#9aabba;font-size:10px;line-height:1.5}
+@media(max-width:650px){
+ .project-deck-completed{margin-top:20px}
+ .project-deck-completed-card{flex-basis:205px}
+ .project-deck-completed-image{height:90px}
+ .project-deck-completed-heading>span:last-child{font-size:7px}
+}
