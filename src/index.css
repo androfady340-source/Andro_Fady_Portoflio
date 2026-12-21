@@ -1047,3 +1047,24 @@
  .project-deck-completed-info small{font-size:8px}
  .project-deck-completed-info p{font-size:10px}
 }
+
+
+/* Explored project previews use the full card viewport instead of the half-scale live-frame treatment. */
+.project-deck-completed-image > iframe.project-live-frame{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  transform:none!important;
+  transform-origin:center center!important;
+  z-index:1!important;
+  border:0!important;
+}
+.project-deck-completed-image > img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:top center!important;
+}
