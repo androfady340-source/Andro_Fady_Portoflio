@@ -1087,3 +1087,14 @@
     transform-origin:top left!important;
   }
 }
+
+
+/* Gesture-first project deck: drag with mouse or swipe with touch; no arrow controls. */
+.project-deck-card{cursor:grab;touch-action:pan-y!important}
+.project-deck-card:active{cursor:grabbing}
+.project-deck-actions{display:none!important}
+.project-deck-controls{grid-template-columns:1fr auto!important}
+@media(max-width:650px){
+ .project-deck-controls{grid-template-columns:1fr!important}
+ .project-deck-hint{grid-column:1!important;grid-row:auto!important;text-align:left!important}
+}
