@@ -324,9 +324,12 @@ function ProjectDeck({reduced}:{reduced:boolean}){
    </div>
   </div>
   {completed.length>0&&<div className="project-deck-completed" aria-label="Projects already explored">
-   <span className="project-deck-completed-label">EXPLORED</span>
+   <div className="project-deck-completed-heading"><span className="project-deck-completed-label">EXPLORED PROJECTS</span><span>SCROLL TO SEE MORE ↔</span></div>
    <div className="project-deck-completed-list">
-    {completed.map(p=><a key={p.name} href={p.url} target="_blank" rel="noreferrer">{p.num} <span>{p.name}</span> ↗</a>)}
+    {completed.map(p=><a key={p.name} className="project-deck-completed-card" href={p.url} target="_blank" rel="noreferrer">
+     <div className="project-deck-completed-image" style={{backgroundImage:"url("+projectCovers[p.name]+")"}}><span>{p.num}</span><ArrowUpRight size={16}/></div>
+     <div className="project-deck-completed-info"><strong>{p.name}</strong><small>{p.type}</small><p>{p.desc}</p></div>
+    </a>)}
    </div>
   </div>}
  </div>;
