@@ -1098,3 +1098,17 @@
  .project-deck-controls{grid-template-columns:1fr!important}
  .project-deck-hint{grid-column:1!important;grid-row:auto!important;text-align:left!important}
 }
+
+
+/* Focused project-preview image fit corrections only. */
+.project-deck-card .money-tracker-shot,
+.project-deck-completed-image > .money-tracker-shot {
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#0b111b!important;
+}
+.project-deck-card .mat3ami-shot,
+.project-deck-completed-image > .mat3ami-shot {
+  object-fit:cover!important;
+  object-position:center 48%!important;
+}
