@@ -249,6 +249,40 @@ function ProjectDeck({reduced}:{reduced:boolean}){
  const [dismissDirection,setDismissDirection]=useState<1|-1|null>(null);
  const stageRef=useRef<HTMLDivElement|null>(null);
  const didDrag=useRef(false);
+ const pointerStart=useRef<{id:number; x:number; y:number}|null>(null);
+ const [dragX,setDragX]=useState(0);
+ const handlePointerDown=(event:React.PointerEvent<HTMLDivElement>)=>{
+  if(event.pointerType==="mouse"&&event.button!==0)return;
+  if(dismissDirection)return;
+  pointerStart.current={id:event.pointerId,x:event.clientX,y:event.clientY};
+  didDrag.current=false;
+  event.currentTarget.setPointerCapture(event.pointerId);
+ };
+ const handlePointerMove=(event:React.PointerEvent<HTMLDivElement>)=>{
+  const start=pointerStart.current;
+  if(!start||start.id!==event.pointerId)return;
+  const dx=event.clientX-start.x;
+  if(Math.abs(dx)>5) didDrag.current=true;
+  if(didDrag.current)setDragX(dx);
+ };
+ const handlePointerUp=(event:React.PointerEvent<HTMLDivElement>)=>{
+  const start=pointerStart.current;
+  if(!start||start.id!==event.pointerId)return;
+  const dx=event.clientX-start.x;
+  pointerStart.current=null;
+  if(Math.abs(dx)>=65){
+   didDrag.current=true;
+   setDismissDirection(dx<0?-1:1);
+  }else{
+   setDragX(0);
+   didDrag.current=false;
+  }
+ };
+ const handlePointerCancel=()=>{
+  pointerStart.current=null;
+  setDragX(0);
+  didDrag.current=false;
+ };
  useEffect(()=>{
   const stage=stageRef.current;
   if(!stage)return;
@@ -266,15 +300,7 @@ function ProjectDeck({reduced}:{reduced:boolean}){
   setExplored(current=>Math.min(8,current+1));
   setDismissDirection(null);
   didDrag.current=false;
- };
- const onDragEnd=(_event:MouseEvent|TouchEvent|PointerEvent,info:{offset:{x:number};velocity:{x:number}})=>{
-  const distance=info.offset.x;
-  const speed=info.velocity.x;
-  if(Math.abs(distance)>65||Math.abs(speed)>500){
-   setDismissDirection(distance!==0?(distance<0?-1:1):(speed<0?-1:1));
-  }else{
-   didDrag.current=false;
-  }
+  setDragX(0);
  };
  const onKeyDown=(event:React.KeyboardEvent<HTMLAnchorElement>)=>{
   if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
@@ -289,14 +315,14 @@ function ProjectDeck({reduced}:{reduced:boolean}){
     const cardTransition=dismissDirection&&isTop?{duration:.48,ease:[.22,1,.36,1] as const}:{type:"spring" as const,stiffness:280,damping:28,delay:entered&&!reduced?i*.075:0};
     return <motion.div key={p.name} className="project-deck-card"
      style={{zIndex:order.length-i,pointerEvents:isTop?"auto":"none"}}
-     drag={isTop&&!dismissDirection?"x":false}
-     dragConstraints={{left:0,right:0}} dragElastic={.82} dragMomentum={false}
-     onDragStart={()=>{didDrag.current=true;}}
-     onDragEnd={isTop?onDragEnd:undefined}
+     onPointerDown={isTop?handlePointerDown:undefined}
+     onPointerMove={isTop?handlePointerMove:undefined}
+     onPointerUp={isTop?handlePointerUp:undefined}
+     onPointerCancel={isTop?handlePointerCancel:undefined}
      animate={isTop&&dismissDirection
       ?{x:dismissDirection*Math.max(1000,window.innerWidth),y:620,opacity:0,rotate:dismissDirection*18,scale:.94}
-      :{x:0,y:entered?-i*17:75+i*4,scale:entered?1-i*.016:.94,opacity:entered?1:0,rotate:isTop?0:(i%2===0?.35:-.35)}}
-     transition={cardTransition}
+      :{x:isTop?dragX:0,y:entered?-i*17:75+i*4,scale:entered?1-i*.016:.94,opacity:entered?1:0,rotate:isTop?0:(i%2===0?.35:-.35)}}
+     transition={isTop&&dragX!==0?{duration:0}:cardTransition}
      onAnimationComplete={isTop&&dismissDirection?finishDismiss:undefined}
      whileHover={isTop&&!dismissDirection?{y:-5}:undefined}
      onClickCapture={(event)=>{if(didDrag.current){event.preventDefault();event.stopPropagation();didDrag.current=false;}}}>
